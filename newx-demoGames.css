@@ -1988,3 +1988,441 @@ body.nav-menu-open {
     overflow: auto;
   }
 }
+/*  */
+/*  */
+/*  */
+/*  */
+/*  */
+/*  */
+/*  */
+/*  */
+/*  */
+/*  */
+
+/* =========================================
+   MAIN CASINO SLIDER CONTAINER
+========================================= */
+
+.casino-sliders .slider {
+  box-sizing: border-box;
+  width: 92%;
+  margin: 50px auto;
+  padding: 25px 35px 30px;
+
+  background: radial-gradient(ellipse at top left, rgba(128, 0, 255, 0.16), transparent 55%), linear-gradient(145deg, #15121d, #09090d);
+
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  border-radius: 18px;
+
+  box-shadow:
+    0 10px 35px rgba(0, 0, 0, 0.45),
+    0 0 20px rgba(128, 0, 255, 0.08);
+
+  overflow: hidden;
+}
+
+/* Casino logo */
+.casino-sliders .slider .slider-logo {
+  display: inline-flex;
+  vertical-align: middle;
+  align-items: center;
+  justify-content: center;
+
+  width: 65px;
+  height: 65px;
+  max-width: 65px;
+  max-height: 65px;
+
+  margin: 0 15px 10px 0;
+}
+
+.casino-sliders .slider .slider-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Casino heading */
+.casino-sliders .slider > h2 {
+  display: inline-block;
+  vertical-align: middle;
+
+  width: auto;
+  margin: 0 0 10px;
+  padding: 0;
+
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 800;
+  text-align: left;
+  color: #ffffff;
+
+  letter-spacing: 0.3px;
+}
+
+/* Accent underneath heading */
+.casino-sliders .slider > h2::after {
+  content: "";
+  display: block;
+
+  width: 65px;
+  height: 3px;
+
+  margin-top: 8px;
+
+  background: linear-gradient(90deg, #a855f7, #6d28d9);
+  border-radius: 10px;
+}
+
+/* =========================================
+   SLIDER TRACK
+========================================= */
+
+.casino-sliders .slider .slider-wrapper {
+  display: flex;
+  gap: 18px;
+
+  padding: 15px 5px 20px;
+  margin: 10px 0;
+
+  overflow-x: hidden;
+  overflow-y: hidden;
+
+  scroll-behavior: smooth;
+}
+
+/* =========================================
+   PROMOTIONAL CARDS
+========================================= */
+
+.casino-sliders .slider .news-box {
+  box-sizing: border-box;
+
+  flex: 0 0 300px;
+  width: 300px;
+  height: 500px;
+
+  margin: 5px 0;
+
+  overflow: hidden;
+
+  background: linear-gradient(160deg, #211b2b, #111015);
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Card hover */
+@media (hover: hover) {
+  .casino-sliders .slider .news-box:hover {
+    transform: translateY(-5px);
+
+    border-color: rgba(168, 85, 247, 0.7);
+
+    box-shadow:
+      0 12px 25px rgba(0, 0, 0, 0.45),
+      0 0 15px rgba(128, 0, 255, 0.12);
+  }
+}
+
+/* Card link */
+.casino-sliders .slider .news-box > a {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100%;
+
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* Image container */
+.casino-sliders .slider .news-banner {
+  flex-shrink: 0;
+  width: 100%;
+  height: 185px;
+  overflow: hidden;
+}
+
+/* Promotional images */
+.casino-sliders .slider .news-banner img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+  max-height: none;
+
+  object-fit: cover;
+
+  border: none;
+  border-radius: 0;
+
+  transition: transform 0.4s ease;
+}
+
+@media (hover: hover) {
+  .casino-sliders .slider .news-box:hover .news-banner img {
+    transform: scale(1.04);
+  }
+}
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.casino-sliders .slider .news-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  box-sizing: border-box;
+  width: 100%;
+
+  padding: 16px 15px;
+
+  text-align: left;
+}
+
+/* Promotion title */
+.casino-sliders .slider .news-content h2 {
+  margin: 0 0 12px;
+
+  color: #ffffff;
+
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.4;
+
+  text-align: left;
+}
+
+/* Promotion status */
+.casino-sliders .slider .news-content p {
+  margin: 0 0 12px;
+
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.casino-sliders .slider .news-content p strong {
+  display: inline-block;
+
+  padding: 5px 9px;
+
+  color: #d8b4fe;
+  background: rgba(168, 85, 247, 0.14);
+
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  border-radius: 20px;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Read More button positioning */
+.casino-sliders .slider .news-button {
+  margin-top: auto;
+  padding-top: 15px;
+}
+
+/* Read More button */
+.casino-sliders .slider .news-button button {
+  box-sizing: border-box;
+
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+
+  padding: 0 15px;
+
+  color: #ffffff;
+
+  background: linear-gradient(135deg, #7025c7, #9333ea);
+
+  border: 1px solid rgba(216, 180, 254, 0.25);
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px rgba(126, 34, 206, 0.2);
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.casino-sliders .slider .news-button button:hover {
+  background: linear-gradient(135deg, #862de8, #a855f7);
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 6px 16px rgba(147, 51, 234, 0.35);
+}
+
+.casino-sliders .slider .news-button button:active {
+  transform: scale(0.98);
+}
+
+/* =========================================
+   NAVIGATION ARROWS
+========================================= */
+
+.casino-sliders .slider .back-btn,
+.casino-sliders .slider .forth-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: absolute;
+  top: 55%;
+
+  width: 42px;
+  height: 42px;
+
+  padding: 0;
+
+  color: #ffffff;
+  background: rgba(35, 25, 48, 0.95);
+
+  border: 1px solid rgba(168, 85, 247, 0.55);
+  border-radius: 50%;
+
+  font-size: 25px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  z-index: 5;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.casino-sliders .slider .back-btn {
+  left: 8px;
+}
+
+.casino-sliders .slider .forth-btn {
+  right: 8px;
+}
+
+.casino-sliders .slider .back-btn:hover,
+.casino-sliders .slider .forth-btn:hover {
+  background: #7e22ce;
+
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.35);
+
+  transform: translateY(-50%) scale(1.08);
+}
+
+/* Desktop range input */
+.casino-sliders .slider .slider-range {
+  accent-color: #a855f7;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 767px) {
+  .casino-sliders .slider {
+    width: 95%;
+    padding: 18px 8px 20px;
+    margin: 35px auto;
+
+    border-radius: 14px;
+  }
+
+  .casino-sliders .slider .slider-logo {
+    width: 45px;
+    height: 45px;
+    max-width: 45px;
+    max-height: 45px;
+
+    margin: 0 9px 8px 8px;
+  }
+
+  .casino-sliders .slider > h2 {
+    font-size: 21px;
+    margin-bottom: 8px;
+  }
+
+  .casino-sliders .slider .slider-wrapper {
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+
+    -webkit-overflow-scrolling: touch;
+
+    gap: 14px;
+
+    margin: 8px 0 0;
+    padding: 10px 12px 18px;
+
+    scrollbar-width: none;
+  }
+
+  .casino-sliders .slider .slider-wrapper::-webkit-scrollbar {
+    display: none;
+  }
+
+  .casino-sliders .slider .news-box {
+    flex: 0 0 84%;
+    width: 84%;
+
+    height: 460px;
+
+    margin: 0;
+
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+  }
+
+  .casino-sliders .slider .news-banner {
+    height: 175px;
+  }
+
+  .casino-sliders .slider .news-content {
+    padding: 13px;
+  }
+
+  .casino-sliders .slider .news-content h2 {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .casino-sliders .slider .back-btn,
+  .casino-sliders .slider .forth-btn {
+    display: none;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .casino-sliders .slider *,
+  .casino-sliders .slider *::before,
+  .casino-sliders .slider *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
