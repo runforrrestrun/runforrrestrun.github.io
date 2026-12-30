@@ -3564,7 +3564,7 @@ body.nav-menu-open {
   height: auto;
   min-height: 330px;
 
-  padding: 18px;
+  padding: 10px 40px;
   margin: 0;
 
   overflow: hidden;
@@ -3622,11 +3622,11 @@ body.nav-menu-open {
 .news-slider-container .news-item .news-banner img {
   display: block;
 
-  width: 90%;
-  height: 90%;
+  width: auto;
+  height: auto;
 
-  max-width: none;
-  max-height: none;
+  max-width: 90%;
+  max-height: 90%;
 
   margin: auto;
 
@@ -3663,7 +3663,7 @@ body.nav-menu-open {
   height: auto;
 
   margin: 0;
-  padding: 10px 0px 10px 0px;
+  padding: 10px 40px 10px 0px;
 
   text-align: left;
 }
@@ -3896,17 +3896,17 @@ body.nav-menu-open {
   .news-slider-container .news-item .news-banner img {
     display: block;
 
-    width: 90%;
-    height: 90%;
+    width: auto;
+    height: auto;
 
-    max-width: 100%;
-    max-height: 100%;
+    max-width: 90%;
+    max-height: 90%;
 
     margin: auto;
 
     object-fit: contain;
 
-    border: inherit;
+    border: none;
     border-radius: 10px;
   }
 
