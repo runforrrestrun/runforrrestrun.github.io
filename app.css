@@ -3861,6 +3861,24 @@ body.nav-menu-open {
   transform: scale(0.98);
 }
 
+/* PLAY NOW - GREEN CTA */
+
+.news-slider-container .news-slider .news-item .news-button button.play-now-btn {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  border: 1px solid rgba(134, 239, 172, 0.25);
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.25);
+}
+
+.news-slider-container .news-slider .news-item .news-button button.play-now-btn:hover {
+  background: linear-gradient(135deg, #15803d, #16a34a);
+  box-shadow: 0 6px 16px rgba(34, 197, 94, 0.4);
+}
+
+.news-slider-container .news-item .news-button button.play-now-btn:hover {
+  background: linear-gradient(135deg, #15803d, #16a34a);
+  box-shadow: 0 6px 16px rgba(34, 197, 94, 0.4);
+}
+
 /* =========================================
    NAVIGATION ARROWS
 ========================================= */
