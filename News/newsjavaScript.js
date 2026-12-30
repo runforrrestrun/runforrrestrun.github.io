@@ -10,11 +10,8 @@
   if (!navigation) return;
 
   const toggleButton = navigation.querySelector("#navigation-toggle");
-
   const sideNavigation = navigation.querySelector("#side-navigation");
-
   const overlay = navigation.querySelector("#navigation-overlay");
-
   const closeButton = navigation.querySelector("#navigation-close");
 
   if (!toggleButton || !sideNavigation || !overlay || !closeButton) {
@@ -25,7 +22,6 @@
   const desktopQuery = window.matchMedia("(min-width: 1200px)");
 
   const SWIPE_THRESHOLD = 50;
-  const EDGE_WIDTH = 24;
   const AXIS_THRESHOLD = 12;
 
   let isMenuOpen = false;
@@ -214,12 +210,11 @@
   });
 
   /* -------------------------------------------------------
-     SLIDER EXCLUSION
+     SLIDER DETECTION
 
-     IMPORTANT:
-     The news pages use .slider and .slider-wrapper.
-     Their horizontal gestures must not be intercepted
-     by the navigation system.
+     Slider gestures are not used to open or close the menu.
+     However, horizontal browser navigation protection
+     remains active on sliders.
   ------------------------------------------------------- */
 
   function isHorizontalSlider(target) {
@@ -239,17 +234,15 @@
 
   /* -------------------------------------------------------
      TOUCH START
+
+     Track all horizontal gestures, including sliders.
+     WINDOW CAPTURE: changed for mobile navigation.
   ------------------------------------------------------- */
 
-  document.addEventListener(
+  window.addEventListener(
     "touchstart",
     (event) => {
       if (isDesktop() || event.touches.length !== 1) {
-        resetGesture();
-        return;
-      }
-
-      if (isHorizontalSlider(event.target)) {
         resetGesture();
         return;
       }
@@ -274,38 +267,30 @@
   /* -------------------------------------------------------
      TOUCH MOVE
 
-     Left edge:
-     - Prevent accidental browser back gesture.
-     - Open navigation on rightward swipe.
+     ORIGINAL BROWSER PROTECTION:
 
-     Right edge:
-     - Prevent accidental browser forward gesture.
+     - Prevent horizontal browser back gestures.
+     - Prevent horizontal browser forward gestures.
+     - Preserve vertical scrolling.
+     - Preserve custom slider touch handling.
 
-     Open drawer:
-     - Swipe left to close.
-
-     Vertical scrolling:
-     - Always allowed.
-
-     News sliders:
-     - Excluded from navigation gestures.
+     WINDOW CAPTURE + PASSIVE FALSE:
+     changed for mobile navigation.
   ------------------------------------------------------- */
 
-  document.addEventListener(
+  window.addEventListener(
     "touchmove",
     (event) => {
       if (isDesktop() || !touchStarted || event.touches.length !== 1) {
         return;
       }
 
-      if (isHorizontalSlider(gestureTarget)) return;
-
       const touch = event.touches[0];
 
       const deltaX = touch.clientX - touchStartX;
       const deltaY = touch.clientY - touchStartY;
 
-      /* Detect gesture direction. */
+      /* Determine gesture direction. */
 
       if (!gestureAxis) {
         if (Math.abs(deltaX) < AXIS_THRESHOLD && Math.abs(deltaY) < AXIS_THRESHOLD) {
@@ -315,54 +300,50 @@
         gestureAxis = Math.abs(deltaX) > Math.abs(deltaY) ? "horizontal" : "vertical";
       }
 
-      /* Allow vertical scrolling. */
+      /* Always allow vertical scrolling. */
 
       if (gestureAxis !== "horizontal") return;
 
-      const screenWidth = window.innerWidth;
+      /*
+         Prevent default horizontal browser navigation
+         in both directions, regardless of screen position.
+      */
 
-      const startedAtLeftEdge = touchStartX <= EDGE_WIDTH;
+      if (event.cancelable) {
+        event.preventDefault();
+      }
 
-      const startedAtRightEdge = touchStartX >= screenWidth - EDGE_WIDTH;
+      /*
+         Do not interpret slider gestures as menu gestures.
+         The slider's own touchend handler remains responsible.
+      */
+
+      if (isHorizontalSlider(gestureTarget)) return;
 
       const startedInsideDrawer = sideNavigation.contains(gestureTarget);
 
-      /* LEFT EDGE: browser back protection. */
+      const startedOnOverlay = gestureTarget === overlay;
 
-      if (startedAtLeftEdge && deltaX > 0) {
-        if (event.cancelable) {
-          event.preventDefault();
-        }
+      /* ---------------------------------------------------
+         SWIPE RIGHT: OPEN MENU
+      --------------------------------------------------- */
 
-        if (!isMenuOpen && deltaX >= SWIPE_THRESHOLD && !gestureHandled) {
-          gestureHandled = true;
-          openSideNavigation();
-        }
+      if (!isMenuOpen && deltaX >= SWIPE_THRESHOLD && !gestureHandled) {
+        gestureHandled = true;
 
-        return;
-      }
-
-      /* RIGHT EDGE: browser forward protection. */
-
-      if (startedAtRightEdge && deltaX < 0) {
-        if (event.cancelable) {
-          event.preventDefault();
-        }
+        openSideNavigation();
 
         return;
       }
 
-      /* CLOSE DRAWER: swipe left inside menu. */
+      /* ---------------------------------------------------
+         SWIPE LEFT: CLOSE MENU
+      --------------------------------------------------- */
 
-      if (isMenuOpen && startedInsideDrawer && deltaX < 0) {
-        if (event.cancelable) {
-          event.preventDefault();
-        }
+      if (isMenuOpen && (startedInsideDrawer || startedOnOverlay) && deltaX <= -SWIPE_THRESHOLD && !gestureHandled) {
+        gestureHandled = true;
 
-        if (Math.abs(deltaX) >= SWIPE_THRESHOLD && !gestureHandled) {
-          gestureHandled = true;
-          closeSideNavigation();
-        }
+        closeSideNavigation();
       }
     },
     {
@@ -373,14 +354,15 @@
 
   /* -------------------------------------------------------
      TOUCH END / CANCEL
+     WINDOW CAPTURE: changed for consistency.
   ------------------------------------------------------- */
 
-  document.addEventListener("touchend", resetGesture, {
+  window.addEventListener("touchend", resetGesture, {
     passive: true,
     capture: true,
   });
 
-  document.addEventListener("touchcancel", resetGesture, {
+  window.addEventListener("touchcancel", resetGesture, {
     passive: true,
     capture: true,
   });

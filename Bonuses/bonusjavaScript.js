@@ -45,7 +45,6 @@ elsBtns.forEach((el) => el.addEventListener("click", toggleModal));
   const desktopQuery = window.matchMedia("(min-width: 1200px)");
 
   const SWIPE_THRESHOLD = 50;
-  const EDGE_WIDTH = 24;
   const AXIS_THRESHOLD = 12;
 
   let isMenuOpen = false;
@@ -224,16 +223,19 @@ elsBtns.forEach((el) => el.addEventListener("click", toggleModal));
   });
 
   /* ---------------------------------------------------------
-     SWIPE HANDLING
-     - Swipe right from left screen edge: open menu.
-     - Swipe left inside open menu: close menu.
-     - Vertical scrolling remains available.
-     - News slider keeps its own horizontal gestures.
+     NEWS SLIDER DETECTION
+
+     Sliders keep their own touch functionality.
+     Browser horizontal gesture protection still applies.
   --------------------------------------------------------- */
 
   function isHorizontalSlider(target) {
-    return target instanceof Element && !!target.closest(".news-slider, [data-horizontal-swipe]");
+    return target instanceof Element && !!target.closest(".news-slider, .slider, .slider-wrapper, [data-horizontal-swipe]");
   }
+
+  /* ---------------------------------------------------------
+     RESET GESTURE
+  --------------------------------------------------------- */
 
   function resetGesture() {
     touchStarted = false;
@@ -242,15 +244,24 @@ elsBtns.forEach((el) => el.addEventListener("click", toggleModal));
     gestureHandled = false;
   }
 
-  document.addEventListener(
+  /* ---------------------------------------------------------
+     ORIGINAL BROWSER SWIPE PROTECTION
+     
+     Uses window-level touch tracking to avoid the original
+     this.touchStartX / window.touchStartX mismatch.
+
+     Horizontal gestures:
+     - Prevent browser Back gestures.
+     - Prevent browser Forward gestures.
+
+     Vertical gestures:
+     - Allow normal page scrolling.
+  --------------------------------------------------------- */
+
+  window.addEventListener(
     "touchstart",
     (event) => {
       if (isDesktop() || event.touches.length !== 1) {
-        resetGesture();
-        return;
-      }
-
-      if (isHorizontalSlider(event.target)) {
         resetGesture();
         return;
       }
@@ -265,24 +276,32 @@ elsBtns.forEach((el) => el.addEventListener("click", toggleModal));
       gestureAxis = null;
       gestureHandled = false;
     },
-    { passive: true, capture: true },
+    {
+      passive: true,
+      capture: true,
+    },
   );
 
-  document.addEventListener(
+  /* ---------------------------------------------------------
+     UNIFIED HORIZONTAL GESTURE HANDLER
+
+     Original browser protection and new menu gestures
+     are handled together.
+  --------------------------------------------------------- */
+
+  window.addEventListener(
     "touchmove",
     (event) => {
       if (isDesktop() || !touchStarted || event.touches.length !== 1) {
         return;
       }
 
-      if (isHorizontalSlider(gestureTarget)) return;
-
       const touch = event.touches[0];
 
       const deltaX = touch.clientX - touchStartX;
       const deltaY = touch.clientY - touchStartY;
 
-      /* Determine whether the gesture is horizontal or vertical. */
+      /* Determine movement direction. */
 
       if (!gestureAxis) {
         if (Math.abs(deltaX) < AXIS_THRESHOLD && Math.abs(deltaY) < AXIS_THRESHOLD) {
@@ -292,62 +311,85 @@ elsBtns.forEach((el) => el.addEventListener("click", toggleModal));
         gestureAxis = Math.abs(deltaX) > Math.abs(deltaY) ? "horizontal" : "vertical";
       }
 
-      /* Always allow normal vertical scrolling. */
+      /* Allow vertical scrolling. */
 
       if (gestureAxis !== "horizontal") return;
 
-      const screenWidth = window.innerWidth;
+      /*
+         RESTORED ORIGINAL PROTECTION:
 
-      const startedAtLeftEdge = touchStartX <= EDGE_WIDTH;
+         Prevent default browser horizontal navigation
+         in both directions, regardless of screen position.
 
-      const startedAtRightEdge = touchStartX >= screenWidth - EDGE_WIDTH;
+         This must remain a non-passive listener.
+      */
+
+      if (event.cancelable) {
+        event.preventDefault();
+      }
+
+      /*
+         Preserve slider gestures.
+         Their own touch handlers still receive the events.
+      */
+
+      if (isHorizontalSlider(gestureTarget)) return;
+
+      /* ---------------------------------------------------
+         SWIPE RIGHT: OPEN MENU
+      --------------------------------------------------- */
+
+      if (!isMenuOpen && deltaX >= SWIPE_THRESHOLD && !gestureHandled) {
+        gestureHandled = true;
+        openSideNavigation();
+        return;
+      }
+
+      /* ---------------------------------------------------
+         SWIPE LEFT: CLOSE MENU
+      --------------------------------------------------- */
 
       const startedInsideDrawer = sideNavigation.contains(gestureTarget);
+      const startedOnOverlay = gestureTarget === overlay;
 
-      /* LEFT EDGE PROTECTION */
-
-      if (startedAtLeftEdge && deltaX > 0) {
-        if (event.cancelable) {
-          event.preventDefault();
-        }
-
-        if (!isMenuOpen && deltaX >= SWIPE_THRESHOLD && !gestureHandled) {
-          gestureHandled = true;
-          openSideNavigation();
-        }
-
-        return;
-      }
-
-      /* RIGHT EDGE PROTECTION */
-
-      if (!isMenuOpen && startedAtRightEdge && deltaX < 0) {
-        if (event.cancelable) {
-          event.preventDefault();
-        }
-
-        return;
-      }
-
-      /* DRAWER CLOSE GESTURE */
-
-      if (isMenuOpen && startedInsideDrawer && deltaX < 0) {
-        if (event.cancelable) {
-          event.preventDefault();
-        }
-
-        if (Math.abs(deltaX) >= SWIPE_THRESHOLD && !gestureHandled) {
-          gestureHandled = true;
-          closeSideNavigation();
-        }
+      if (isMenuOpen && (startedInsideDrawer || startedOnOverlay) && deltaX <= -SWIPE_THRESHOLD && !gestureHandled) {
+        gestureHandled = true;
+        closeSideNavigation();
       }
     },
-    { passive: false, capture: true },
+    {
+      passive: false,
+      capture: true,
+    },
   );
 
-  document.addEventListener("touchend", resetGesture, { passive: true, capture: true });
+  /* ---------------------------------------------------------
+     TOUCH END / CANCEL
+  --------------------------------------------------------- */
 
-  document.addEventListener("touchcancel", resetGesture, { passive: true, capture: true });
+  window.addEventListener("touchend", resetGesture, {
+    passive: true,
+    capture: true,
+  });
+
+  window.addEventListener("touchcancel", resetGesture, {
+    passive: true,
+    capture: true,
+  });
+
+  /* ---------------------------------------------------------
+     BROWSER HISTORY PROTECTION
+     
+     Original code used two identical popstate handlers.
+     One handler is sufficient.
+
+     NOTE: This also affects ordinary browser Back navigation,
+     not just touch gestures.
+  --------------------------------------------------------- */
+
+  window.addEventListener("popstate", () => {
+    history.pushState(null, null, location.href);
+  });
 
   /* ---------------------------------------------------------
      RESPONSIVE STATE
@@ -361,6 +403,7 @@ elsBtns.forEach((el) => el.addEventListener("click", toggleModal));
     navigation.classList.remove("menu-open");
 
     sideNavigation.setAttribute("aria-hidden", isDesktop() ? "false" : "true");
+
     toggleButton.setAttribute("aria-expanded", "false");
 
     document.body.classList.remove("nav-menu-open");

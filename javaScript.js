@@ -335,12 +335,12 @@ startAutoSlide();
   /* ---------------------------------------------------------
      NEWS SLIDER DETECTION
 
-     Sliders retain their own touch handling.
-     Browser navigation protection still applies to them.
+     Sliders keep their own touch functionality.
+     Browser horizontal gesture protection still applies.
   --------------------------------------------------------- */
 
   function isHorizontalSlider(target) {
-    return target instanceof Element && !!target.closest(".news-slider, [data-horizontal-swipe]");
+    return target instanceof Element && !!target.closest(".news-slider, .slider, .slider-wrapper, [data-horizontal-swipe]");
   }
 
   /* ---------------------------------------------------------
@@ -355,12 +355,20 @@ startAutoSlide();
   }
 
   /* ---------------------------------------------------------
-     TOUCH START
+     ORIGINAL BROWSER SWIPE PROTECTION
+     
+     Uses window-level touch tracking to avoid the original
+     this.touchStartX / window.touchStartX mismatch.
 
-     Track all mobile touches, including those on sliders.
+     Horizontal gestures:
+     - Prevent browser Back gestures.
+     - Prevent browser Forward gestures.
+
+     Vertical gestures:
+     - Allow normal page scrolling.
   --------------------------------------------------------- */
 
-  document.addEventListener(
+  window.addEventListener(
     "touchstart",
     (event) => {
       if (isDesktop() || event.touches.length !== 1) {
@@ -378,26 +386,20 @@ startAutoSlide();
       gestureAxis = null;
       gestureHandled = false;
     },
-    { passive: true, capture: true },
+    {
+      passive: true,
+      capture: true,
+    },
   );
 
   /* ---------------------------------------------------------
-     TOUCH MOVE
+     UNIFIED HORIZONTAL GESTURE HANDLER
 
-     RESTORED ORIGINAL BROWSER PROTECTION:
-
-     - Block horizontal browser back gestures.
-     - Block horizontal browser forward gestures.
-     - Allow vertical scrolling.
-     - Keep news slider event handling independent.
-
-     MENU GESTURES:
-
-     - Swipe right anywhere outside sliders: open menu.
-     - Swipe left inside open drawer: close menu.
+     Original browser protection and new menu gestures
+     are handled together.
   --------------------------------------------------------- */
 
-  document.addEventListener(
+  window.addEventListener(
     "touchmove",
     (event) => {
       if (isDesktop() || !touchStarted || event.touches.length !== 1) {
@@ -409,7 +411,7 @@ startAutoSlide();
       const deltaX = touch.clientX - touchStartX;
       const deltaY = touch.clientY - touchStartY;
 
-      /* Determine whether movement is horizontal or vertical. */
+      /* Determine movement direction. */
 
       if (!gestureAxis) {
         if (Math.abs(deltaX) < AXIS_THRESHOLD && Math.abs(deltaY) < AXIS_THRESHOLD) {
@@ -419,15 +421,17 @@ startAutoSlide();
         gestureAxis = Math.abs(deltaX) > Math.abs(deltaY) ? "horizontal" : "vertical";
       }
 
-      /* Preserve normal vertical scrolling. */
+      /* Allow vertical scrolling. */
 
       if (gestureAxis !== "horizontal") return;
 
       /*
-         ORIGINAL CODE RESTORED:
+         RESTORED ORIGINAL PROTECTION:
 
          Prevent default browser horizontal navigation
-         in BOTH directions and across the screen.
+         in both directions, regardless of screen position.
+
+         This must remain a non-passive listener.
       */
 
       if (event.cancelable) {
@@ -435,8 +439,8 @@ startAutoSlide();
       }
 
       /*
-         Do not interfere with custom news slider gestures.
-         The slider still receives the touch event.
+         Preserve slider gestures.
+         Their own touch handlers still receive the events.
       */
 
       if (isHorizontalSlider(gestureTarget)) return;
@@ -456,7 +460,6 @@ startAutoSlide();
       --------------------------------------------------- */
 
       const startedInsideDrawer = sideNavigation.contains(gestureTarget);
-
       const startedOnOverlay = gestureTarget === overlay;
 
       if (isMenuOpen && (startedInsideDrawer || startedOnOverlay) && deltaX <= -SWIPE_THRESHOLD && !gestureHandled) {
@@ -464,16 +467,39 @@ startAutoSlide();
         closeSideNavigation();
       }
     },
-    { passive: false, capture: true },
+    {
+      passive: false,
+      capture: true,
+    },
   );
 
   /* ---------------------------------------------------------
      TOUCH END / CANCEL
   --------------------------------------------------------- */
 
-  document.addEventListener("touchend", resetGesture, { passive: true, capture: true });
+  window.addEventListener("touchend", resetGesture, {
+    passive: true,
+    capture: true,
+  });
 
-  document.addEventListener("touchcancel", resetGesture, { passive: true, capture: true });
+  window.addEventListener("touchcancel", resetGesture, {
+    passive: true,
+    capture: true,
+  });
+
+  /* ---------------------------------------------------------
+     BROWSER HISTORY PROTECTION
+     
+     Original code used two identical popstate handlers.
+     One handler is sufficient.
+
+     NOTE: This also affects ordinary browser Back navigation,
+     not just touch gestures.
+  --------------------------------------------------------- */
+
+  window.addEventListener("popstate", () => {
+    history.pushState(null, null, location.href);
+  });
 
   /* ---------------------------------------------------------
      RESPONSIVE STATE

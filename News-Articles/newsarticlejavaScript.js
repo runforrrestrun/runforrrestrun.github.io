@@ -209,10 +209,8 @@ function initAll4WinsNavigation() {
   });
 
   /* -------------------------------------------------------
-     SWIPE HELPERS
-
-     Exclude news sliders and other horizontal sliders.
-  ------------------------------------------------------- */
+   SWIPE HELPERS
+------------------------------------------------------- */
 
   function isHorizontalSlider(target) {
     return target instanceof Element && !!target.closest(".news-slider, .slider, .slider-wrapper, [data-horizontal-swipe]");
@@ -226,58 +224,16 @@ function initAll4WinsNavigation() {
   }
 
   /* -------------------------------------------------------
-     TOUCH START
-  ------------------------------------------------------- */
+   TOUCH START
+   Track ALL horizontal gestures, including sliders.
+------------------------------------------------------- */
 
-  document.addEventListener(
-    "touchstart",
-    (event) => {
-      if (isDesktop() || event.touches.length !== 1) {
-        resetGesture();
-        return;
-      }
-
-      if (isHorizontalSlider(event.target)) {
-        resetGesture();
-        return;
-      }
-
-      const touch = event.touches[0];
-
-      touchStartX = touch.clientX;
-      touchStartY = touch.clientY;
-
-      gestureTarget = event.target;
-
-      touchStarted = true;
-      gestureAxis = null;
-      gestureHandled = false;
-    },
-    {
-      passive: true,
-      capture: true,
-    },
-  );
-
-  /* -------------------------------------------------------
-     TOUCH MOVE
-
-     - Left edge: protect browser back gesture.
-     - Right edge: protect browser forward gesture.
-     - Swipe right from left edge: open menu.
-     - Swipe left inside drawer: close menu.
-     - Vertical scrolling remains available.
-     - News sliders retain independent gestures.
-  ------------------------------------------------------- */
-
-  document.addEventListener(
+  window.addEventListener(
     "touchmove",
     (event) => {
       if (isDesktop() || !touchStarted || event.touches.length !== 1) {
         return;
       }
-
-      if (isHorizontalSlider(gestureTarget)) return;
 
       const touch = event.touches[0];
 
@@ -294,56 +250,43 @@ function initAll4WinsNavigation() {
         gestureAxis = Math.abs(deltaX) > Math.abs(deltaY) ? "horizontal" : "vertical";
       }
 
-      /* Always allow vertical scrolling. */
+      /* Preserve vertical scrolling. */
 
       if (gestureAxis !== "horizontal") return;
 
-      const screenWidth = window.innerWidth;
+      /*
+       Original browser protection restored.
+       Prevent horizontal Back and Forward gestures.
+    */
 
-      const startedAtLeftEdge = touchStartX <= EDGE_WIDTH;
+      if (event.cancelable) {
+        event.preventDefault();
+      }
 
-      const startedAtRightEdge = touchStartX >= screenWidth - EDGE_WIDTH;
+      /*
+       Sliders retain their own functionality.
+       They cannot trigger navigation menu gestures.
+    */
+
+      if (isHorizontalSlider(gestureTarget)) return;
 
       const startedInsideDrawer = sideNavigation.contains(gestureTarget);
 
       const startedOnOverlay = gestureTarget === overlay;
 
-      /* LEFT EDGE: prevent browser back gesture. */
+      /* SWIPE RIGHT: OPEN MENU */
 
-      if (startedAtLeftEdge && deltaX > 0) {
-        if (event.cancelable) {
-          event.preventDefault();
-        }
-
-        if (!isMenuOpen && deltaX >= SWIPE_THRESHOLD && !gestureHandled) {
-          gestureHandled = true;
-          openSideNavigation();
-        }
-
+      if (!isMenuOpen && deltaX >= SWIPE_THRESHOLD && !gestureHandled) {
+        gestureHandled = true;
+        openSideNavigation();
         return;
       }
 
-      /* RIGHT EDGE: prevent browser forward gesture. */
+      /* SWIPE LEFT: CLOSE MENU */
 
-      if (startedAtRightEdge && deltaX < 0) {
-        if (event.cancelable) {
-          event.preventDefault();
-        }
-
-        return;
-      }
-
-      /* CLOSE DRAWER: swipe left inside menu or overlay. */
-
-      if (isMenuOpen && (startedInsideDrawer || startedOnOverlay) && deltaX < 0) {
-        if (event.cancelable) {
-          event.preventDefault();
-        }
-
-        if (Math.abs(deltaX) >= SWIPE_THRESHOLD && !gestureHandled) {
-          gestureHandled = true;
-          closeSideNavigation();
-        }
+      if (isMenuOpen && (startedInsideDrawer || startedOnOverlay) && deltaX <= -SWIPE_THRESHOLD && !gestureHandled) {
+        gestureHandled = true;
+        closeSideNavigation();
       }
     },
     {
@@ -353,15 +296,93 @@ function initAll4WinsNavigation() {
   );
 
   /* -------------------------------------------------------
-     TOUCH END / CANCEL
-  ------------------------------------------------------- */
+   TOUCH MOVE
 
-  document.addEventListener("touchend", resetGesture, {
+   Prevent horizontal browser navigation.
+   Preserve vertical scrolling.
+   Preserve custom slider functionality.
+------------------------------------------------------- */
+
+  document.addEventListener(
+    "touchmove",
+    (event) => {
+      if (isDesktop() || !touchStarted || event.touches.length !== 1) {
+        return;
+      }
+
+      const touch = event.touches[0];
+
+      const deltaX = touch.clientX - touchStartX;
+      const deltaY = touch.clientY - touchStartY;
+
+      /* Detect movement direction. */
+
+      if (!gestureAxis) {
+        if (Math.abs(deltaX) < AXIS_THRESHOLD && Math.abs(deltaY) < AXIS_THRESHOLD) {
+          return;
+        }
+
+        gestureAxis = Math.abs(deltaX) > Math.abs(deltaY) ? "horizontal" : "vertical";
+      }
+
+      /* Allow normal vertical scrolling. */
+
+      if (gestureAxis !== "horizontal") return;
+
+      /*
+       RESTORED ORIGINAL PROTECTION
+
+       Prevent horizontal browser back/forward gestures
+       regardless of where the swipe starts.
+    */
+
+      if (event.cancelable) {
+        event.preventDefault();
+      }
+
+      /*
+       Sliders retain their own touch handling.
+       Do not interpret their gestures as menu gestures.
+    */
+
+      if (isHorizontalSlider(gestureTarget)) return;
+
+      const startedInsideDrawer = sideNavigation.contains(gestureTarget);
+
+      const startedOnOverlay = gestureTarget === overlay;
+
+      /* SWIPE RIGHT: OPEN MENU */
+
+      if (!isMenuOpen && deltaX >= SWIPE_THRESHOLD && !gestureHandled) {
+        gestureHandled = true;
+        openSideNavigation();
+
+        return;
+      }
+
+      /* SWIPE LEFT: CLOSE MENU */
+
+      if (isMenuOpen && (startedInsideDrawer || startedOnOverlay) && deltaX <= -SWIPE_THRESHOLD && !gestureHandled) {
+        gestureHandled = true;
+        closeSideNavigation();
+      }
+    },
+    {
+      passive: false,
+      capture: true,
+    },
+  );
+
+  /* -------------------------------------------------------
+   TOUCH END / CANCEL
+------------------------------------------------------- */
+
+  window.addEventListener("touchend", resetGesture, {
     passive: true,
     capture: true,
   });
 
-  document.addEventListener("touchcancel", resetGesture, {
+  window.addEventListener("touchcancel", resetGesture, {
     passive: true,
     capture: true,
   });

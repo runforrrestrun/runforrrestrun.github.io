@@ -6,9 +6,13 @@
 ========================================================= */
 
 function showTab(tabName) {
-  document.querySelectorAll(".tab-button-bonus").forEach((el) => el.classList.remove("active"));
+  document.querySelectorAll(".tab-button-bonus").forEach((el) => {
+    el.classList.remove("active");
+  });
 
-  document.querySelectorAll(".tab-content-bonus").forEach((el) => el.classList.remove("active"));
+  document.querySelectorAll(".tab-content-bonus").forEach((el) => {
+    el.classList.remove("active");
+  });
 
   document.querySelector(`button[onclick="showTab('${tabName}')"]`)?.classList.add("active");
 
@@ -26,23 +30,18 @@ function showTab(tabName) {
   if (!navigation) return;
 
   const toggleButton = navigation.querySelector("#navigation-toggle");
-
   const sideNavigation = navigation.querySelector("#side-navigation");
-
   const overlay = navigation.querySelector("#navigation-overlay");
-
   const closeButton = navigation.querySelector("#navigation-close");
 
   if (!toggleButton || !sideNavigation || !overlay || !closeButton) {
     console.warn("All4Wins navigation: required elements not found.");
-
     return;
   }
 
   const desktopQuery = window.matchMedia("(min-width: 1200px)");
 
   const SWIPE_THRESHOLD = 50;
-  const EDGE_WIDTH = 24;
   const AXIS_THRESHOLD = 12;
 
   let isMenuOpen = false;
@@ -75,13 +74,11 @@ function showTab(tabName) {
     sideNavigation.classList.add("open");
     overlay.classList.add("show");
 
-    // Hide mobile navigation tab.
     navigation.classList.add("menu-open");
 
     sideNavigation.setAttribute("aria-hidden", "false");
 
     toggleButton.setAttribute("aria-expanded", "true");
-
     toggleButton.setAttribute("aria-label", "Close navigation menu");
 
     document.body.classList.add("nav-menu-open");
@@ -99,13 +96,11 @@ function showTab(tabName) {
     sideNavigation.classList.remove("open");
     overlay.classList.remove("show");
 
-    // Restore mobile navigation tab.
     navigation.classList.remove("menu-open");
 
     sideNavigation.setAttribute("aria-hidden", "true");
 
     toggleButton.setAttribute("aria-expanded", "false");
-
     toggleButton.setAttribute("aria-label", "Open navigation menu");
 
     document.body.classList.remove("nav-menu-open");
@@ -233,10 +228,11 @@ function showTab(tabName) {
   });
 
   /* -------------------------------------------------------
-     SWIPE EXCLUSION
+     SLIDER DETECTION
 
-     Reviews pages may contain their own sliders.
-     Exclude horizontal components from menu gestures.
+     Sliders retain their own touch functionality.
+     Their horizontal gestures are not interpreted
+     as navigation menu gestures.
   ------------------------------------------------------- */
 
   function isHorizontalSlider(target) {
@@ -255,18 +251,18 @@ function showTab(tabName) {
   }
 
   /* -------------------------------------------------------
-     TOUCH START
+     ORIGINAL BROWSER BACK/FORWARD PROTECTION
+
+     Track ALL horizontal gestures, including those
+     originating from the screen edges.
+
+     Do not exclude sliders from browser protection.
   ------------------------------------------------------- */
 
-  document.addEventListener(
+  window.addEventListener(
     "touchstart",
     (event) => {
       if (isDesktop() || event.touches.length !== 1) {
-        resetGesture();
-        return;
-      }
-
-      if (isHorizontalSlider(event.target)) {
         resetGesture();
         return;
       }
@@ -289,37 +285,34 @@ function showTab(tabName) {
   );
 
   /* -------------------------------------------------------
-     TOUCH MOVE
+     UNIFIED TOUCH MOVE HANDLER
 
-     Left edge:
-     - Prevent accidental browser back gesture.
-     - Open navigation on rightward swipe.
+     ORIGINAL PROTECTION:
+     - Block rightward browser Back gestures.
+     - Block leftward browser Forward gestures.
+     - Protect the entire screen, not just its edges.
 
-     Right edge:
-     - Prevent accidental browser forward gesture.
+     MENU:
+     - Swipe right outside sliders to open.
+     - Swipe left inside the drawer to close.
 
-     Open drawer:
-     - Swipe left to close.
-
-     Vertical scrolling:
-     - Always allowed.
+     SCROLLING:
+     - Vertical movement remains allowed.
   ------------------------------------------------------- */
 
-  document.addEventListener(
+  window.addEventListener(
     "touchmove",
     (event) => {
       if (isDesktop() || !touchStarted || event.touches.length !== 1) {
         return;
       }
 
-      if (isHorizontalSlider(gestureTarget)) return;
-
       const touch = event.touches[0];
 
       const deltaX = touch.clientX - touchStartX;
       const deltaY = touch.clientY - touchStartY;
 
-      /* Determine gesture direction. */
+      /* Determine movement direction. */
 
       if (!gestureAxis) {
         if (Math.abs(deltaX) < AXIS_THRESHOLD && Math.abs(deltaY) < AXIS_THRESHOLD) {
@@ -329,54 +322,54 @@ function showTab(tabName) {
         gestureAxis = Math.abs(deltaX) > Math.abs(deltaY) ? "horizontal" : "vertical";
       }
 
-      /* Preserve vertical scrolling. */
+      /* Preserve normal vertical scrolling. */
 
       if (gestureAxis !== "horizontal") return;
 
-      const screenWidth = window.innerWidth;
+      /*
+         RESTORED ORIGINAL BROWSER PROTECTION.
 
-      const startedAtLeftEdge = touchStartX <= EDGE_WIDTH;
+         Prevent default horizontal browser navigation
+         in both directions and across the entire screen.
 
-      const startedAtRightEdge = touchStartX >= screenWidth - EDGE_WIDTH;
+         This listener MUST remain passive: false.
+      */
+
+      if (event.cancelable) {
+        event.preventDefault();
+      }
+
+      /*
+         Slider gestures are protected from browser
+         navigation but remain independent of menu gestures.
+      */
+
+      if (isHorizontalSlider(gestureTarget)) return;
 
       const startedInsideDrawer = sideNavigation.contains(gestureTarget);
 
-      /* LEFT EDGE PROTECTION */
+      const startedOnOverlay = gestureTarget === overlay;
 
-      if (startedAtLeftEdge && deltaX > 0) {
-        if (event.cancelable) {
-          event.preventDefault();
-        }
+      /* ---------------------------------------------------
+         SWIPE RIGHT: OPEN MENU
+      --------------------------------------------------- */
 
-        if (!isMenuOpen && deltaX >= SWIPE_THRESHOLD && !gestureHandled) {
-          gestureHandled = true;
-          openSideNavigation();
-        }
+      if (!isMenuOpen && deltaX >= SWIPE_THRESHOLD && !gestureHandled) {
+        gestureHandled = true;
 
-        return;
-      }
-
-      /* RIGHT EDGE PROTECTION */
-
-      if (startedAtRightEdge && deltaX < 0) {
-        if (event.cancelable) {
-          event.preventDefault();
-        }
+        openSideNavigation();
 
         return;
       }
 
-      /* CLOSE DRAWER */
+      /* ---------------------------------------------------
+         SWIPE LEFT: CLOSE MENU
+      --------------------------------------------------- */
 
-      if (isMenuOpen && startedInsideDrawer && deltaX < 0) {
-        if (event.cancelable) {
-          event.preventDefault();
-        }
+      if (isMenuOpen && (startedInsideDrawer || startedOnOverlay) && deltaX <= -SWIPE_THRESHOLD && !gestureHandled) {
+        gestureHandled = true;
 
-        if (Math.abs(deltaX) >= SWIPE_THRESHOLD && !gestureHandled) {
-          gestureHandled = true;
-          closeSideNavigation();
-        }
+        closeSideNavigation();
       }
     },
     {
@@ -389,14 +382,25 @@ function showTab(tabName) {
      TOUCH END / CANCEL
   ------------------------------------------------------- */
 
-  document.addEventListener("touchend", resetGesture, {
+  window.addEventListener("touchend", resetGesture, {
     passive: true,
     capture: true,
   });
 
-  document.addEventListener("touchcancel", resetGesture, {
+  window.addEventListener("touchcancel", resetGesture, {
     passive: true,
     capture: true,
+  });
+
+  /* -------------------------------------------------------
+     BROWSER HISTORY PROTECTION
+
+     One handler replaces the duplicated original handlers.
+     This also interferes with normal browser Back navigation.
+  ------------------------------------------------------- */
+
+  window.addEventListener("popstate", () => {
+    history.pushState(null, null, location.href);
   });
 
   /* -------------------------------------------------------
