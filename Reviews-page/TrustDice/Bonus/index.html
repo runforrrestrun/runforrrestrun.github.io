@@ -53,54 +53,61 @@
 
     <!-- JSON-LD Article for TrustDice -->
     <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [{
-    "@type": "Question",
-    "name": "How much is the TrustDice Welcome Bonus worth?",
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Up to 500% total across three deposits (200% / 100% / 200%), each capped at $30,000, plus 100 Free Spins (20/30/50 across the three deposits). A minimum deposit of $10 activates each stage."
-    }
-  },{
-    "@type": "Question",
-    "name": "Can I get a bonus without depositing?",
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Yes. TrustDice offers a No Deposit Bonus in your choice of 19 supported currencies, claimed after verifying your email, plus a recurring Free Crypto Faucet claimable every 6 hours without any deposit."
-    }
-  },{
-    "@type": "Question",
-    "name": "How does the Loyalty Club work?",
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "You earn Level Points on every real-money bet (1 point per $1 on Originals/Casino games, 2 points per $1 on Sports), climbing through 35 levels from Shell to Satoshi. Higher levels unlock a one-time Level-Up Bonus, a shorter Faucet claim interval, and progressively unlock Instant, Weekly, and Monthly Rakeback."
-    }
-  },{
-    "@type": "Question",
-    "name": "At what level do I start earning Rakeback?",
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Instant Rakeback unlocks at Level 7 (Crab), Weekly Rakeback at Level 15 (Octopus), and Monthly Rakeback plus a Monthly Bonus at Level 23 (Shark)."
-    }
-  },{
-    "@type": "Question",
-    "name": "What is the TXT token used for?",
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "TXT is TrustDice's native token, earned through gameplay via a Claim Points system and claimable daily. It can be staked for a share of 50% of Dice game profits, or purchased separately on Uniswap."
-    }
-  },{
-    "@type": "Question",
-    "name": "How much can I earn through the referral program?",
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "50% commission on every Faucet claim made by someone you've referred, paid on top of their own reward rather than deducted from it."
-    }
-  }]
-}
-</script>
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much is the TrustDice Welcome Bonus worth?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Up to 500% total across three deposits (200% / 100% / 200%), each capped at $30,000, plus 100 Free Spins (20/30/50 across the three deposits). A minimum deposit of $10 activates each stage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a bonus without depositing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. TrustDice offers a No Deposit Bonus in your choice of 19 supported currencies, claimed after verifying your email, plus a recurring Free Crypto Faucet claimable every 6 hours without any deposit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Loyalty Club work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You earn Level Points on every real-money bet (1 point per $1 on Originals/Casino games, 2 points per $1 on Sports), climbing through 35 levels from Shell to Satoshi. Higher levels unlock a one-time Level-Up Bonus, a shorter Faucet claim interval, and progressively unlock Instant, Weekly, and Monthly Rakeback."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "At what level do I start earning Rakeback?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Instant Rakeback unlocks at Level 7 (Crab), Weekly Rakeback at Level 15 (Octopus), and Monthly Rakeback plus a Monthly Bonus at Level 23 (Shark)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the TXT token used for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "TXT is TrustDice's native token, earned through gameplay via a Claim Points system and claimable daily. It can be staked for a share of 50% of Dice game profits, or purchased separately on Uniswap."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much can I earn through the referral program?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "50% commission on every Faucet claim made by someone you've referred, paid on top of their own reward rather than deducted from it."
+            }
+          }
+        ]
+      }
+    </script>
     <!-- End JSON-LD Article for TrustDice -->
   </head>
   <body>
@@ -110,94 +117,136 @@
     <!-- End Google Tag Manager (noscript) -->
 
     <!-- navBar -->
+
     <nav class="navBar" id="special-navBar">
+      <!-- Top navigation / mobile logo -->
       <div class="content">
         <ul>
           <li class="box home2">
-            <img id="logo-img" src="/img/All4Wins-new-logo.webp" width="200" height="200" loading="lazy" alt="All4Wins Logo" />
-            <a href="https://www.all4wins.com"><div id="a-links">All4Wins</div></a>
+            <a href="/" aria-label="All4Wins homepage">
+              <img id="logo-img" src="/img/All4Wins-new-logo.webp" width="200" height="200" alt="All4Wins" loading="lazy" />
+              <span id="a-links">All4Wins</span>
+            </a>
           </li>
         </ul>
       </div>
-      <!-- smartphone  Menu Button -->
-      <div class="toggle-button" onclick="toggleNavigation()">
-        <div class="toggle-bar"></div>
-        <div class="toggle-bar"></div>
-        <div class="toggle-bar"></div>
-      </div>
 
-      <!-- Side Menu -->
-      <div id="side-navigation" class="side-navigation">
+      <!-- Mobile menu toggle -->
+      <button class="toggle-button" id="navigation-toggle" type="button" aria-label="Open navigation menu" aria-controls="side-navigation" aria-expanded="false">
+        <span class="toggle-bar"></span>
+        <span class="toggle-bar"></span>
+        <span class="toggle-bar"></span>
+      </button>
+
+      <!-- Side navigation -->
+      <aside id="side-navigation" class="side-navigation" aria-label="Main navigation" aria-hidden="true">
+        <!-- Navigation header -->
         <div class="navigation-header">
-          <img src="/img/All4Wins-new-logo.webp" width="200" height="200" loading="lazy" alt="All4Wins Logo" class="logo-image" />
-          <a href="/"><p>All4Wins</p></a>
-          <span class="close-button" onclick="toggleNavigation()">&times;</span>
+          <a href="/" class="navigation-brand" aria-label="All4Wins homepage">
+            <img src="/img/All4Wins-new-logo.webp" width="200" height="200" alt="All4Wins Logo" class="logo-image" loading="lazy" />
+            <span>All4Wins</span>
+          </a>
+
+          <button class="close-button" id="navigation-close" type="button" aria-label="Close navigation menu">&times;</button>
         </div>
 
-        <div class="navigation-links">
-          <a href="/Casinos/">
-            <div class="nav-link casino-link">
-              <img src="/img/casino-logo.webp" loading="lazy" alt="Casino Icon" class="nav-icon" />
+        <!-- Navigation links -->
+        <nav class="navigation-links" aria-label="Website sections">
+          <!-- Home -->
+          <a href="/" class="nav-link home-link">
+            <span class="nav-link-content">
+              <img src="/img/All4Wins-new-logo.webp" width="30" height="30" alt="" class="nav-icon" loading="lazy" />
+              Home
+            </span>
+          </a>
+
+          <!-- Casinos -->
+          <a href="/Casinos/" class="nav-link casino-link">
+            <span class="nav-link-content">
+              <img src="/img/casino-logo.webp" width="30" height="30" alt="" class="nav-icon" loading="lazy" />
               Casinos
-            </div>
+            </span>
           </a>
 
-          <a href="/Esports/">
-            <div class="nav-link esports-link">
-              <img src="/img/controller-logo.webp" alt="Esports Icon" class="nav-icon" loading="lazy" />
-              ESports
-            </div>
+          <!-- Esports -->
+          <a href="/Esports/" class="nav-link esports-link">
+            <span class="nav-link-content">
+              <img src="/img/controller-logo.webp" width="30" height="30" alt="" class="nav-icon" loading="lazy" />
+              Esports
+            </span>
           </a>
 
-          <a href="/Sports/">
-            <div class="nav-link sports-link">
-              <img src="/img/football-logo.webp" alt="Sports Icon" class="nav-icon" loading="lazy" />
+          <!-- Sports -->
+          <a href="/Sports/" class="nav-link sports-link">
+            <span class="nav-link-content">
+              <img src="/img/football-logo.webp" width="30" height="30" alt="" class="nav-icon" loading="lazy" />
               Sports
-            </div>
+            </span>
           </a>
 
-          <!-- Dropdown Button for Reviews -->
-          <button class="dropdown-toggle reviews-dropdown-toggle" onclick="toggleDropdown('reviews-dropdown-content')">
-            <img src="/img/review-icon.webp" alt="Reviews Icon" class="nav-icon" loading="lazy" />
-            Reviews
-          </button>
-          <div class="dropdown-menu" id="reviews-dropdown-content">
-            <a href="/Reviews-page/Roobet/">Roobet</a>
-            <a href="/Reviews-page/BC.Game/">BC.Game</a>
-            <a href="/Reviews-page/BetFury/">BetFury</a>
-            <a href="/Reviews-page/Vave/">Vave</a>
-            <a href="/Reviews-page/GG.Bet/">GG.Bet</a>
-            <a href="/Reviews-page/CloudBet/">ClowdBet</a>
-            <a href="/Reviews-page/Rabona/">Rabona</a>
-            <a href="/Reviews-page/Wazamba/">Wazamba</a>
-            <a href="/Reviews-page/Shuffle/">Shuffle</a>
-            <a href="/Reviews-page/TrustDice/">TrustDice</a>
+          <!-- Reviews dropdown -->
+          <div class="nav-dropdown">
+            <button class="dropdown-toggle reviews-dropdown-toggle" type="button" aria-expanded="false" aria-controls="reviews-dropdown-content">
+              <span class="nav-link-content">
+                <img src="/img/review-icon.webp" width="30" height="30" alt="" class="nav-icon" loading="lazy" />
+                Reviews
+              </span>
+
+              <span class="dropdown-chevron" aria-hidden="true"></span>
+            </button>
+
+            <div class="dropdown-menu" id="reviews-dropdown-content" hidden>
+              <a href="/Reviews-page/Roobet/">Roobet</a>
+              <a href="/Reviews-page/BetFury/">BetFury</a>
+              <a href="/Reviews-page/Shuffle/">Shuffle</a>
+              <a href="/Reviews-page/Wild.io/">Wild.io</a>
+              <a href="/Reviews-page/BC.Game/">BC.GAME</a>
+              <a href="/Reviews-page/Wazamba/">Wazamba</a>
+              <a href="/Reviews-page/Thunderpick/">Thunderpick</a>
+              <a href="/Reviews-page/GG.Bet/">GG.BET</a>
+              <a href="/Reviews-page/CloudBet/">Cloudbet</a>
+              <a href="/Reviews-page/DuelBits/">Duelbits</a>
+              <a href="/Reviews-page/Vave/">Vave</a>
+              <a href="/Reviews-page/Rabona/">Rabona</a>
+              <a href="/Reviews-page/7Bit-Casino/">7Bit Casino</a>
+              <a href="/Reviews-page/Katsubet/">KatsuBet</a>
+              <a href="/Reviews-page/TrustDice/">TrustDice</a>
+            </div>
           </div>
 
-          <!-- Dropdown Button for Bonus -->
-          <button class="dropdown-toggle bonus-dropdown-toggle" onclick="toggleDropdown('bonus-dropdown-content')">
-            <img src="/img/diamond-logo.webp" alt="Bonus Icon" class="nav-icon" loading="lazy" />
-            Bonus
-          </button>
-          <div class="dropdown-menu" id="bonus-dropdown-content">
-            <a href="/Bonuses/No-Deposit/">No Deposit</a>
-            <a href="/Bonuses/First-Deposit/">First Deposit</a>
-            <a href="/Bonuses/Cashback/">Cashback</a>
-            <a href="/Bonuses/No-Wagering/">No Wagering</a>
+          <!-- Bonus dropdown -->
+          <div class="nav-dropdown">
+            <button class="dropdown-toggle bonus-dropdown-toggle" type="button" aria-expanded="false" aria-controls="bonus-dropdown-content">
+              <span class="nav-link-content">
+                <img src="/img/diamond-logo.webp" width="30" height="30" alt="" class="nav-icon" loading="lazy" />
+                Bonus
+              </span>
+
+              <span class="dropdown-chevron" aria-hidden="true"></span>
+            </button>
+
+            <div class="dropdown-menu" id="bonus-dropdown-content" hidden>
+              <a href="/Bonuses/No-Deposit/">No Deposit</a>
+              <a href="/Bonuses/First-Deposit/">First Deposit</a>
+              <a href="/Bonuses/Cashback/">Cashback</a>
+              <a href="/Bonuses/No-Wagering/">No Wagering</a>
+            </div>
           </div>
 
-          <a href="/News/">
-            <div class="nav-link news-link">
-              <img src="/img/news-logo.webp" alt="News Icon" class="nav-icon" loading="lazy" />
+          <!-- News -->
+          <a href="/News/" class="nav-link news-link">
+            <span class="nav-link-content">
+              <img src="/img/news-logo.webp" width="30" height="30" alt="" class="nav-icon" loading="lazy" />
               News
-            </div>
+            </span>
           </a>
-        </div>
-      </div>
+        </nav>
+      </aside>
 
-      <!-- Overlay -->
-      <div id="navigation-overlay" class="overlay" onclick="toggleNavigation()"></div>
+      <!-- Navigation overlay -->
+      <button id="navigation-overlay" class="overlay" type="button" aria-label="Close navigation menu" tabindex="-1"></button>
     </nav>
+
     <!-- breadcrumbs -->
     <div id="breadcrumbs" class="breadcrumbs">
       <a href="/">Home</a>
@@ -326,596 +375,1503 @@
           </div>
 
           <!-- bonus info -->
-         <h1>TrustDice Bonus Guide: Welcome Pack, Loyalty Club, Faucet, Tasks, and Referrals</h1>
-<p>TrustDice stacks several distinct reward systems on top of each other: a three-deposit Welcome Pack, a no-deposit Free Sign-Up Bonus, a 35-level Loyalty Club with rakeback that scales as you play, a recurring crypto faucet, daily task rewards, and a referral program. This guide covers each one with the real figures currently shown on TrustDice's own site.</p>
+          <h1>TrustDice Bonus Guide: Welcome Pack, Loyalty Club, Faucet, Tasks, and Referrals</h1>
+          <p>TrustDice stacks several distinct reward systems on top of each other: a three-deposit Welcome Pack, a no-deposit Free Sign-Up Bonus, a 35-level Loyalty Club with rakeback that scales as you play, a recurring crypto faucet, daily task rewards, and a referral program. This guide covers each one with the real figures currently shown on TrustDice's own site.</p>
 
-<p>Ready to claim these yourself? <a href="https://trustdice.win/?ref=u_all4wins" aria-label="Read more about TrustDice">Sign up at TrustDice</a> and check your own bonus cabinet for what's currently active on your account.</p>
+          <p>
+            Ready to claim these yourself?
+            <a href="https://trustdice.win/?ref=u_all4wins" aria-label="Read more about TrustDice">Sign up at TrustDice</a>
+            and check your own bonus cabinet for what's currently active on your account.
+          </p>
 
-<h2>Quick Reference Table</h2>
-<table>
-  <caption>TrustDice bonuses overview</caption>
-  <thead>
-    <tr><th>Bonus</th><th>Value</th><th>Type</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Welcome Deposit Bonus</td><td>Up to 500% total + 100 Free Spins across 3 deposits, $30,000 cap each</td><td>Deposit-based, once</td></tr>
-    <tr><td>Free Sign-Up Bonus</td><td>Small crypto or fiat amount, choice of 19 currencies</td><td>No deposit, once</td></tr>
-    <tr><td>Free Crypto Faucet</td><td>Small crypto amount every 6 hours (down to every hour at top Loyalty Club level)</td><td>Recurring, no deposit</td></tr>
-    <tr><td>Loyalty Club Rakeback</td><td>Instant, Weekly, and Monthly rakeback, unlocking progressively from Level 7</td><td>Recurring, tied to play volume</td></tr>
-    <tr><td>Task & Social Rewards</td><td>TXT tokens and level points for account and social actions</td><td>One-time per task</td></tr>
-    <tr><td>Referral Program</td><td>50% commission on a referred friend's faucet claims</td><td>Recurring</td></tr>
-  </tbody>
-</table>
+          <h2>Quick Reference Table</h2>
+          <table>
+            <caption>TrustDice bonuses overview</caption>
+            <thead>
+              <tr>
+                <th>Bonus</th>
+                <th>Value</th>
+                <th>Type</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Welcome Deposit Bonus</td>
+                <td>Up to 500% total + 100 Free Spins across 3 deposits, $30,000 cap each</td>
+                <td>Deposit-based, once</td>
+              </tr>
+              <tr>
+                <td>Free Sign-Up Bonus</td>
+                <td>Small crypto or fiat amount, choice of 19 currencies</td>
+                <td>No deposit, once</td>
+              </tr>
+              <tr>
+                <td>Free Crypto Faucet</td>
+                <td>Small crypto amount every 6 hours (down to every hour at top Loyalty Club level)</td>
+                <td>Recurring, no deposit</td>
+              </tr>
+              <tr>
+                <td>Loyalty Club Rakeback</td>
+                <td>Instant, Weekly, and Monthly rakeback, unlocking progressively from Level 7</td>
+                <td>Recurring, tied to play volume</td>
+              </tr>
+              <tr>
+                <td>Task & Social Rewards</td>
+                <td>TXT tokens and level points for account and social actions</td>
+                <td>One-time per task</td>
+              </tr>
+              <tr>
+                <td>Referral Program</td>
+                <td>50% commission on a referred friend's faucet claims</td>
+                <td>Recurring</td>
+              </tr>
+            </tbody>
+          </table>
 
+          <h2>1. TrustDice Welcome Bonus</h2>
+          <div class="review-img">
+            <img src="/img/news-banners/trustdice-welcome-bonus.webp" loading="lazy" alt="trustdice welcome deposit bonus" />
+          </div>
+          <p>
+            TrustDice's current Deposit Bonus panel shows a 3-deposit structure totaling
+            <b>up to 500% and 100 Free Spins</b>
+            . Activate it with a minimum deposit of $10 (or the equivalent in another supported currency) on each of your first three deposits.
+          </p>
+          <table>
+            <caption>TrustDice Welcome Deposit Bonus by stage</caption>
+            <thead>
+              <tr>
+                <th>Deposit</th>
+                <th>Bonus</th>
+                <th>Cap</th>
+                <th>Free Spins</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1st deposit</td>
+                <td>200%</td>
+                <td>$30,000</td>
+                <td>20</td>
+              </tr>
+              <tr>
+                <td>2nd deposit</td>
+                <td>100%</td>
+                <td>$30,000</td>
+                <td>30</td>
+              </tr>
+              <tr>
+                <td>3rd deposit</td>
+                <td>200%</td>
+                <td>$30,000</td>
+                <td>50</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>Only one deposit bonus can be active at a time. If you want to claim a new one while another is still active, you need to finish or cancel the current one first from the Promo Code page.</p>
 
-<h2>1. TrustDice Welcome Bonus</h2>
-<div class="review-img">
-  <img src="/img/news-banners/trustdice-welcome-bonus.webp" loading="lazy" alt="trustdice welcome deposit bonus" />
-</div>
-<p>TrustDice's current Deposit Bonus panel shows a 3-deposit structure totaling <b>up to 500% and 100 Free Spins</b>. Activate it with a minimum deposit of $10 (or the equivalent in another supported currency) on each of your first three deposits.</p>
-<table>
-  <caption>TrustDice Welcome Deposit Bonus by stage</caption>
-  <thead>
-    <tr><th>Deposit</th><th>Bonus</th><th>Cap</th><th>Free Spins</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>1st deposit</td><td>200%</td><td>$30,000</td><td>20</td></tr>
-    <tr><td>2nd deposit</td><td>100%</td><td>$30,000</td><td>30</td></tr>
-    <tr><td>3rd deposit</td><td>200%</td><td>$30,000</td><td>50</td></tr>
-  </tbody>
-</table>
-<p>Only one deposit bonus can be active at a time. If you want to claim a new one while another is still active, you need to finish or cancel the current one first from the Promo Code page.</p>
- 
-<h3>How to Claim Each Deposit Bonus</h3>
-<ol>
-  <li><a href="https://trustdice.win/?ref=u_all4wins" aria-label="Read more about TrustDice">Create a TrustDice account.</a></li>
-  <li>Activate the relevant bonus (1st, 2nd, or 3rd) on the Deposit page before making that deposit.</li>
-  <li>Make a deposit meeting the minimum for your currency (see the table below).</li>
-  <li>The matching bonus percentage is credited instantly, up to the $30,000 / 1 BTC cap.</li>
-  <li>Activate the attached Free Spins separately from the Promo Code page in your account.</li>
-</ol>
-<div class="play-now">
-  <a href="https://trustdice.win/?ref=u_all4wins" target="_blank" rel="nofollow sponsored" aria-label="Claim the Trustdice welcome bonus">
-    <button>Claim Bonus</button>
-  </a>
-</div>
- 
-<h3>Minimum Deposit by Currency</h3>
-<p>The same minimum deposit applies across all three Welcome Bonus stages:</p>
-<table>
-  <caption>TrustDice Welcome Bonus minimum deposit by currency</caption>
-  <thead>
-    <tr><th>Currency</th><th>Minimum Deposit</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>EUR</td><td>10 EUR</td></tr>
-    <tr><td>JPY</td><td>1,500 JPY</td></tr>
-    <tr><td>KRW</td><td>20,000 KRW</td></tr>
-    <tr><td>CAD</td><td>20 CAD</td></tr>
-    <tr><td>AUD</td><td>20 AUD</td></tr>
-    <tr><td>BRL</td><td>30 BRL</td></tr>
-    <tr><td>ARS</td><td>2,000 ARS</td></tr>
-    <tr><td>INR</td><td>1,000 INR</td></tr>
-    <tr><td>MXN</td><td>90 MXN</td></tr>
-    <tr><td>NZD</td><td>10 NZD</td></tr>
-    <tr><td>CLP</td><td>10,000 CLP</td></tr>
-    <tr><td>BTC</td><td>0.000085 BTC</td></tr>
-    <tr><td>ETH</td><td>0.0022 ETH</td></tr>
-    <tr><td>USDT</td><td>10 USDT</td></tr>
-    <tr><td>USDC</td><td>10 USDC</td></tr>
-    <tr><td>LTC</td><td>0.085 LTC</td></tr>
-    <tr><td>EOS</td><td>20 EOS</td></tr>
-    <tr><td>DOGE</td><td>35 DOGE</td></tr>
-    <tr><td>TRX</td><td>30 TRX</td></tr>
-    <tr><td>XRP</td><td>5 XRP</td></tr>
-    <tr><td>SOL</td><td>0.14 SOL</td></tr>
-  </tbody>
-</table>
+          <h3>How to Claim Each Deposit Bonus</h3>
+          <ol>
+            <li><a href="https://trustdice.win/?ref=u_all4wins" aria-label="Read more about TrustDice">Create a TrustDice account.</a></li>
+            <li>Activate the relevant bonus (1st, 2nd, or 3rd) on the Deposit page before making that deposit.</li>
+            <li>Make a deposit meeting the minimum for your currency (see the table below).</li>
+            <li>The matching bonus percentage is credited instantly, up to the $30,000 / 1 BTC cap.</li>
+            <li>Activate the attached Free Spins separately from the Promo Code page in your account.</li>
+          </ol>
+          <div class="play-now">
+            <a href="https://trustdice.win/?ref=u_all4wins" target="_blank" rel="nofollow sponsored" aria-label="Claim the Trustdice welcome bonus">
+              <button>Claim Bonus</button>
+            </a>
+          </div>
 
- 
-<h3>Wagering Requirement</h3>
-<p>The confirmed figure, straight from each deposit bonus's own Bonus Rules panel, is <b>40x</b> — and importantly, it's calculated on your <b>deposit plus the bonus combined</b>, not the bonus alone. For example, a $10 deposit with a $20 bonus (1st or 3rd deposit tier) creates a combined total of $30, so the wagering requirement is $30 × 40 = $1,200 in total bets before the bonus and any winnings become withdrawable.</p>
- 
-<h3>Payout Caps and Bonus Validity</h3>
-<p>Once wagering is complete, the maximum amount released to your withdrawable balance is capped at <b>10x the deposit bonus amount</b>, or a fixed currency limit, whichever is lower. For EUR, that fixed cap is 1,000 EUR; for USDT, it's 1,000 USDT (figures vary by currency — check the Bonus Rules panel for your specific currency). You have <b>7 days</b> from receiving the bonus to complete the wagering requirement, or the bonus and any winnings are forfeited.</p>
-<p>While wagering the deposit bonus, there's also a maximum single bet size that still counts toward the requirement — roughly 2 EUR or 2 USDT equivalent (again, currency-specific). Betting above that size on a single wager won't count toward clearing the bonus.</p>
- 
-<h3>Free Spins Terms</h3>
-<p>The attached Free Spins (20/30/50 across the three deposits) have their own separate rules from the deposit bonus itself:</p>
-<ul>
-  <li>Free Spins must be activated within <b>7 days</b> of receiving them, from the Promo Code page.</li>
-  <li>Winnings from Free Spins carry a <b>60x wagering requirement</b> (higher than the 40x on the deposit bonus), with a <b>5-day</b> window to complete it.</li>
-  <li>Maximum win releasable from Free Spins winnings is capped around 50 EUR / 50 USDT equivalent, currency-dependent.</li>
-  <li>Maximum single bet size while wagering Free Spin winnings is roughly 3 EUR / 3 USDT equivalent, slightly higher than the deposit bonus's own bet cap.</li>
-  <li>Free Spins winnings don't count toward the deposit bonus's own wagering requirement, and vice versa — they're tracked separately.</li>
-</ul>
- 
-<h3>Which Games Count Toward Wagering</h3>
-<p>Only certain <b>Slots and Live Casino</b> games count toward clearing either wagering requirement. <b>Dice, Crash, and Plinko are explicitly excluded</b> from the bonus promotion entirely, and a long list of specific slot titles is also excluded even though they're slots — all BGaming (Softswiss) slots are excluded as a blanket rule, plus close to 200 individually named titles from other providers. That exclusion list is extensive and likely to change over time, so rather than reproduce the full title list here, check the live Bonus Rules panel on the Deposit page for the current one before assuming a specific slot counts.</p>
- 
-<h3>Other Key Restrictions</h3>
-<ul>
-  <li>Only one bonus can be active at a time; activating a new one requires finishing or cancelling the current one first, and cancelling forfeits the bonus and any winnings from it irreversibly.</li>
-  <li>Requesting a withdrawal or tipping another player before the wagering requirement is met forfeits the bonus, Free Spins, and any winnings tied to them.</li>
-  <li>When you have real balance in the same currency as an active bonus, that real balance is used first before bonus funds; but winnings from any bet placed while a bonus is active are credited to your bonus balance, not your real balance.</li>
-  <li>Each deposit bonus is available only once per currency — it's a first-deposit-in-that-currency offer, not something you can repeat by depositing the same currency again later.</li>
-  <li>Bonuses are limited to one per user, IP address, device, household, address, phone number, payment method, and email — TrustDice actively checks for linked accounts and will cancel bonus funds on accounts it suspects are connected.</li>
-  <li>TrustDice can change the terms, eligibility, or the promotion itself at any time without prior notice.</li>
-</ul>
+          <h3>Minimum Deposit by Currency</h3>
+          <p>The same minimum deposit applies across all three Welcome Bonus stages:</p>
+          <table>
+            <caption>TrustDice Welcome Bonus minimum deposit by currency</caption>
+            <thead>
+              <tr>
+                <th>Currency</th>
+                <th>Minimum Deposit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>EUR</td>
+                <td>10 EUR</td>
+              </tr>
+              <tr>
+                <td>JPY</td>
+                <td>1,500 JPY</td>
+              </tr>
+              <tr>
+                <td>KRW</td>
+                <td>20,000 KRW</td>
+              </tr>
+              <tr>
+                <td>CAD</td>
+                <td>20 CAD</td>
+              </tr>
+              <tr>
+                <td>AUD</td>
+                <td>20 AUD</td>
+              </tr>
+              <tr>
+                <td>BRL</td>
+                <td>30 BRL</td>
+              </tr>
+              <tr>
+                <td>ARS</td>
+                <td>2,000 ARS</td>
+              </tr>
+              <tr>
+                <td>INR</td>
+                <td>1,000 INR</td>
+              </tr>
+              <tr>
+                <td>MXN</td>
+                <td>90 MXN</td>
+              </tr>
+              <tr>
+                <td>NZD</td>
+                <td>10 NZD</td>
+              </tr>
+              <tr>
+                <td>CLP</td>
+                <td>10,000 CLP</td>
+              </tr>
+              <tr>
+                <td>BTC</td>
+                <td>0.000085 BTC</td>
+              </tr>
+              <tr>
+                <td>ETH</td>
+                <td>0.0022 ETH</td>
+              </tr>
+              <tr>
+                <td>USDT</td>
+                <td>10 USDT</td>
+              </tr>
+              <tr>
+                <td>USDC</td>
+                <td>10 USDC</td>
+              </tr>
+              <tr>
+                <td>LTC</td>
+                <td>0.085 LTC</td>
+              </tr>
+              <tr>
+                <td>EOS</td>
+                <td>20 EOS</td>
+              </tr>
+              <tr>
+                <td>DOGE</td>
+                <td>35 DOGE</td>
+              </tr>
+              <tr>
+                <td>TRX</td>
+                <td>30 TRX</td>
+              </tr>
+              <tr>
+                <td>XRP</td>
+                <td>5 XRP</td>
+              </tr>
+              <tr>
+                <td>SOL</td>
+                <td>0.14 SOL</td>
+              </tr>
+            </tbody>
+          </table>
 
-<h2>2. TrustDice No Deposit Bonus</h2>
+          <h3>Wagering Requirement</h3>
+          <p>
+            The confirmed figure, straight from each deposit bonus's own Bonus Rules panel, is
+            <b>40x</b>
+            — and importantly, it's calculated on your
+            <b>deposit plus the bonus combined</b>
+            , not the bonus alone. For example, a $10 deposit with a $20 bonus (1st or 3rd deposit tier) creates a combined total of $30, so the wagering requirement is $30 × 40 = $1,200 in total bets before the bonus and any winnings become withdrawable.
+          </p>
 
-<div class="review-img">
-  <img src="/img/news-banners/trustdice-no-depozit-bonus.webp" loading="lazy" alt="trustdice no deposit bonus" />
-</div>
-<p>New accounts can claim a small bonus in their choice of currency without depositing anything. Activation is two steps: verify your email, then choose and claim your bonus.</p>
-<table>
-  <caption>TrustDice Free Sign-Up Bonus by currency</caption>
-  <thead>
-    <tr><th>Currency</th><th>Amount</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>BTC</td><td>0.000001 BTC</td></tr>
-    <tr><td>ETH</td><td>0.00002 ETH</td></tr>
-    <tr><td>USDT</td><td>0.1 USDT</td></tr>
-    <tr><td>USDC</td><td>0.1 USDC</td></tr>
-    <tr><td>SOL</td><td>0.001 SOL</td></tr>
-    <tr><td>LTC</td><td>0.0009 LTC</td></tr>
-    <tr><td>DOGE</td><td>0.5 DOGE</td></tr>
-    <tr><td>TRX</td><td>0.3 TRX</td></tr>
-    <tr><td>XRP</td><td>0.05 XRP</td></tr>
-    <tr><td>EUR</td><td>0.1 EUR</td></tr>
-    <tr><td>JPY</td><td>15 JPY</td></tr>
-    <tr><td>AUD</td><td>0.15 AUD</td></tr>
-    <tr><td>CAD</td><td>0.15 CAD</td></tr>
-    <tr><td>KRW</td><td>140 KRW</td></tr>
-    <tr><td>BRL</td><td>0.5 BRL</td></tr>
-    <tr><td>ARS</td><td>130 ARS</td></tr>
-    <tr><td>INR</td><td>8.75 INR</td></tr>
-    <tr><td>MXN</td><td>Not listed with an amount at this time</td></tr>
-    <tr><td>NZD</td><td>0.15 NZD</td></tr>
-    <tr><td>CLP</td><td>103 CLP</td></tr>
-    <tr><td>SGD</td><td>0.15 SGD</td></tr>
-  </tbody>
-</table>
-<div class="play-now">
-  <a href="https://trustdice.win/?ref=u_all4wins" target="_blank" rel="nofollow sponsored" aria-label="Claim the Trustdice welcome bonus">
-    <button>Claim Bonus</button>
-  </a>
-</div>
+          <h3>Payout Caps and Bonus Validity</h3>
+          <p>
+            Once wagering is complete, the maximum amount released to your withdrawable balance is capped at
+            <b>10x the deposit bonus amount</b>
+            , or a fixed currency limit, whichever is lower. For EUR, that fixed cap is 1,000 EUR; for USDT, it's 1,000 USDT (figures vary by currency — check the Bonus Rules panel for your specific currency). You have
+            <b>7 days</b>
+            from receiving the bonus to complete the wagering requirement, or the bonus and any winnings are forfeited.
+          </p>
+          <p>While wagering the deposit bonus, there's also a maximum single bet size that still counts toward the requirement — roughly 2 EUR or 2 USDT equivalent (again, currency-specific). Betting above that size on a single wager won't count toward clearing the bonus.</p>
 
-<h2>3. TrustDice Sports First Deposit Bonus</h2>
-<div class="review-img">
-  <img src="/img/news-banners/trustdice-sports-wb.webp" loading="lazy" alt="trustdice sports first deposit bonus" />
-</div>
-<p>TrustDice offers a separate <b>100% Sports First Deposit Bonus</b> for sportsbook users. The bonus is available on the first sports deposit and can reach a maximum of <b>$500</b> or the equivalent in the supported deposit currency. Unlike the casino deposit bonuses, the sports bonus must first meet its wagering conditions before it can be claimed.</p>
+          <h3>Free Spins Terms</h3>
+          <p>The attached Free Spins (20/30/50 across the three deposits) have their own separate rules from the deposit bonus itself:</p>
+          <ul>
+            <li>
+              Free Spins must be activated within
+              <b>7 days</b>
+              of receiving them, from the Promo Code page.
+            </li>
+            <li>
+              Winnings from Free Spins carry a
+              <b>60x wagering requirement</b>
+              (higher than the 40x on the deposit bonus), with a
+              <b>5-day</b>
+              window to complete it.
+            </li>
+            <li>Maximum win releasable from Free Spins winnings is capped around 50 EUR / 50 USDT equivalent, currency-dependent.</li>
+            <li>Maximum single bet size while wagering Free Spin winnings is roughly 3 EUR / 3 USDT equivalent, slightly higher than the deposit bonus's own bet cap.</li>
+            <li>Free Spins winnings don't count toward the deposit bonus's own wagering requirement, and vice versa — they're tracked separately.</li>
+          </ul>
 
-<table>
-  <caption>TrustDice Sports First Deposit Bonus details</caption>
-  <thead>
-    <tr>
-      <th>Bonus Feature</th>
-      <th>Requirement</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Bonus percentage</td>
-      <td>100%</td>
-    </tr>
-    <tr>
-      <td>Minimum deposit</td>
-      <td>$20 or equivalent</td>
-    </tr>
-    <tr>
-      <td>Maximum bonus</td>
-      <td>$500 or equivalent</td>
-    </tr>
-    <tr>
-      <td>Wagering requirement</td>
-      <td>10x the bonus amount</td>
-    </tr>
-    <tr>
-      <td>Eligible bet types</td>
-      <td>Single bets and combo bets</td>
-    </tr>
-    <tr>
-      <td>Minimum odds</td>
-      <td>1.50</td>
-    </tr>
-    <tr>
-      <td>Minimum settled bets</td>
-      <td>5</td>
-    </tr>
-    <tr>
-      <td>Wagering period</td>
-      <td>30 days</td>
-    </tr>
-    <tr>
-      <td>Bonus claim period</td>
-      <td>7 days after completing wagering</td>
-    </tr>
-    <tr>
-      <td>Maximum single bet</td>
-      <td>$250 or equivalent</td>
-    </tr>
-  </tbody>
-</table>
+          <h3>Which Games Count Toward Wagering</h3>
+          <p>
+            Only certain
+            <b>Slots and Live Casino</b>
+            games count toward clearing either wagering requirement.
+            <b>Dice, Crash, and Plinko are explicitly excluded</b>
+            from the bonus promotion entirely, and a long list of specific slot titles is also excluded even though they're slots — all BGaming (Softswiss) slots are excluded as a blanket rule, plus close to 200 individually named titles from other providers. That exclusion list is extensive and likely to change over time, so rather than reproduce the full title list here, check the live Bonus Rules panel on the Deposit page for the current one before assuming a specific slot counts.
+          </p>
 
-<h3>TrustDice Sports Bonus Minimum Deposits</h3>
+          <h3>Other Key Restrictions</h3>
+          <ul>
+            <li>Only one bonus can be active at a time; activating a new one requires finishing or cancelling the current one first, and cancelling forfeits the bonus and any winnings from it irreversibly.</li>
+            <li>Requesting a withdrawal or tipping another player before the wagering requirement is met forfeits the bonus, Free Spins, and any winnings tied to them.</li>
+            <li>When you have real balance in the same currency as an active bonus, that real balance is used first before bonus funds; but winnings from any bet placed while a bonus is active are credited to your bonus balance, not your real balance.</li>
+            <li>Each deposit bonus is available only once per currency — it's a first-deposit-in-that-currency offer, not something you can repeat by depositing the same currency again later.</li>
+            <li>Bonuses are limited to one per user, IP address, device, household, address, phone number, payment method, and email — TrustDice actively checks for linked accounts and will cancel bonus funds on accounts it suspects are connected.</li>
+            <li>TrustDice can change the terms, eligibility, or the promotion itself at any time without prior notice.</li>
+          </ul>
 
-<p>The first sports deposit must reach the minimum qualifying amount in the currency used for the deposit.</p>
+          <h2>2. TrustDice No Deposit Bonus</h2>
 
-<table>
-  <caption>TrustDice Sports First Deposit Bonus minimum deposits</caption>
-  <thead>
-    <tr>
-      <th>Currency</th>
-      <th>Minimum Deposit</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr><td>USD</td><td>$20</td></tr>
-    <tr><td>EUR</td><td>€20</td></tr>
-    <tr><td>JPY</td><td>¥3,155</td></tr>
-    <tr><td>AUD</td><td>A$30</td></tr>
-    <tr><td>CAD</td><td>C$28</td></tr>
-    <tr><td>KRW</td><td>₩29,380</td></tr>
-    <tr><td>BRL</td><td>R$108</td></tr>
-    <tr><td>ARS</td><td>AR$29,300</td></tr>
-    <tr><td>INR</td><td>₹1,810</td></tr>
-    <tr><td>MXN</td><td>MX$360</td></tr>
-    <tr><td>NZD</td><td>NZ$35</td></tr>
-    <tr><td>CLP</td><td>CLP 18,350</td></tr>
-    <tr><td>BTC</td><td>0.00022 BTC</td></tr>
-    <tr><td>ETH</td><td>0.0064 ETH</td></tr>
-    <tr><td>USDT</td><td>20 USDT</td></tr>
-    <tr><td>USDC</td><td>20 USDC</td></tr>
-    <tr><td>LTC</td><td>0.26 LTC</td></tr>
-    <tr><td>DOGE</td><td>150 DOGE</td></tr>
-    <tr><td>TRX</td><td>70 TRX</td></tr>
-    <tr><td>XRP</td><td>10 XRP</td></tr>
-    <tr><td>EOS</td><td>4 EOS</td></tr>
-  </tbody>
-</table>
-<div class="play-now">
-  <a href="https://trustdice.win/?ref=u_all4wins" target="_blank" rel="nofollow sponsored" aria-label="Claim the Trustdice welcome bonus">
-    <button>Claim Bonus</button>
-  </a>
-</div>
+          <div class="review-img">
+            <img src="/img/news-banners/trustdice-no-depozit-bonus.webp" loading="lazy" alt="trustdice no deposit bonus" />
+          </div>
+          <p>New accounts can claim a small bonus in their choice of currency without depositing anything. Activation is two steps: verify your email, then choose and claim your bonus.</p>
+          <table>
+            <caption>TrustDice Free Sign-Up Bonus by currency</caption>
+            <thead>
+              <tr>
+                <th>Currency</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>BTC</td>
+                <td>0.000001 BTC</td>
+              </tr>
+              <tr>
+                <td>ETH</td>
+                <td>0.00002 ETH</td>
+              </tr>
+              <tr>
+                <td>USDT</td>
+                <td>0.1 USDT</td>
+              </tr>
+              <tr>
+                <td>USDC</td>
+                <td>0.1 USDC</td>
+              </tr>
+              <tr>
+                <td>SOL</td>
+                <td>0.001 SOL</td>
+              </tr>
+              <tr>
+                <td>LTC</td>
+                <td>0.0009 LTC</td>
+              </tr>
+              <tr>
+                <td>DOGE</td>
+                <td>0.5 DOGE</td>
+              </tr>
+              <tr>
+                <td>TRX</td>
+                <td>0.3 TRX</td>
+              </tr>
+              <tr>
+                <td>XRP</td>
+                <td>0.05 XRP</td>
+              </tr>
+              <tr>
+                <td>EUR</td>
+                <td>0.1 EUR</td>
+              </tr>
+              <tr>
+                <td>JPY</td>
+                <td>15 JPY</td>
+              </tr>
+              <tr>
+                <td>AUD</td>
+                <td>0.15 AUD</td>
+              </tr>
+              <tr>
+                <td>CAD</td>
+                <td>0.15 CAD</td>
+              </tr>
+              <tr>
+                <td>KRW</td>
+                <td>140 KRW</td>
+              </tr>
+              <tr>
+                <td>BRL</td>
+                <td>0.5 BRL</td>
+              </tr>
+              <tr>
+                <td>ARS</td>
+                <td>130 ARS</td>
+              </tr>
+              <tr>
+                <td>INR</td>
+                <td>8.75 INR</td>
+              </tr>
+              <tr>
+                <td>MXN</td>
+                <td>Not listed with an amount at this time</td>
+              </tr>
+              <tr>
+                <td>NZD</td>
+                <td>0.15 NZD</td>
+              </tr>
+              <tr>
+                <td>CLP</td>
+                <td>103 CLP</td>
+              </tr>
+              <tr>
+                <td>SGD</td>
+                <td>0.15 SGD</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="play-now">
+            <a href="https://trustdice.win/?ref=u_all4wins" target="_blank" rel="nofollow sponsored" aria-label="Claim the Trustdice welcome bonus">
+              <button>Claim Bonus</button>
+            </a>
+          </div>
 
-<h3>TrustDice Sports Bonus Maximums</h3>
+          <h2>3. TrustDice Sports First Deposit Bonus</h2>
+          <div class="review-img">
+            <img src="/img/news-banners/trustdice-sports-wb.webp" loading="lazy" alt="trustdice sports first deposit bonus" />
+          </div>
+          <p>
+            TrustDice offers a separate
+            <b>100% Sports First Deposit Bonus</b>
+            for sportsbook users. The bonus is available on the first sports deposit and can reach a maximum of
+            <b>$500</b>
+            or the equivalent in the supported deposit currency. Unlike the casino deposit bonuses, the sports bonus must first meet its wagering conditions before it can be claimed.
+          </p>
 
-<p>The maximum bonus is $500, with different equivalent maximum amounts depending on the deposit currency.</p>
+          <table>
+            <caption>TrustDice Sports First Deposit Bonus details</caption>
+            <thead>
+              <tr>
+                <th>Bonus Feature</th>
+                <th>Requirement</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Bonus percentage</td>
+                <td>100%</td>
+              </tr>
+              <tr>
+                <td>Minimum deposit</td>
+                <td>$20 or equivalent</td>
+              </tr>
+              <tr>
+                <td>Maximum bonus</td>
+                <td>$500 or equivalent</td>
+              </tr>
+              <tr>
+                <td>Wagering requirement</td>
+                <td>10x the bonus amount</td>
+              </tr>
+              <tr>
+                <td>Eligible bet types</td>
+                <td>Single bets and combo bets</td>
+              </tr>
+              <tr>
+                <td>Minimum odds</td>
+                <td>1.50</td>
+              </tr>
+              <tr>
+                <td>Minimum settled bets</td>
+                <td>5</td>
+              </tr>
+              <tr>
+                <td>Wagering period</td>
+                <td>30 days</td>
+              </tr>
+              <tr>
+                <td>Bonus claim period</td>
+                <td>7 days after completing wagering</td>
+              </tr>
+              <tr>
+                <td>Maximum single bet</td>
+                <td>$250 or equivalent</td>
+              </tr>
+            </tbody>
+          </table>
 
-<table>
-  <caption>TrustDice Sports First Deposit Bonus maximum bonus by currency</caption>
-  <thead>
-    <tr>
-      <th>Currency</th>
-      <th>Maximum Bonus</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr><td>USD</td><td>$500</td></tr>
-    <tr><td>EUR</td><td>€430</td></tr>
-    <tr><td>JPY</td><td>¥78,990</td></tr>
-    <tr><td>AUD</td><td>A$748</td></tr>
-    <tr><td>CAD</td><td>C$696</td></tr>
-    <tr><td>KRW</td><td>₩737,620</td></tr>
-    <tr><td>BRL</td><td>R$2,686</td></tr>
-    <tr><td>ARS</td><td>AR$714,806</td></tr>
-    <tr><td>INR</td><td>₹45,460</td></tr>
-    <tr><td>MXN</td><td>MX$8,822</td></tr>
-    <tr><td>NZD</td><td>NZ$862</td></tr>
-    <tr><td>CLP</td><td>CLP 458,720</td></tr>
-    <tr><td>BTC</td><td>0.0054 BTC</td></tr>
-    <tr><td>ETH</td><td>0.156 ETH</td></tr>
-    <tr><td>USDT</td><td>500 USDT</td></tr>
-    <tr><td>USDC</td><td>500 USDC</td></tr>
-    <tr><td>LTC</td><td>7.14 LTC</td></tr>
-    <tr><td>DOGE</td><td>3,912 DOGE</td></tr>
-    <tr><td>TRX</td><td>1,588 TRX</td></tr>
-    <tr><td>XRP</td><td>254 XRP</td></tr>
-    <tr><td>EOS</td><td>4,286 EOS</td></tr>
-  </tbody>
-</table>
+          <h3>TrustDice Sports Bonus Minimum Deposits</h3>
 
-<h3>Sports Bonus Maximum Single Bet</h3>
+          <p>The first sports deposit must reach the minimum qualifying amount in the currency used for the deposit.</p>
 
-<p>TrustDice sets a maximum qualifying single-bet amount of $250 or the equivalent. There is no minimum individual bet amount specified in the promotion rules.</p>
+          <table>
+            <caption>TrustDice Sports First Deposit Bonus minimum deposits</caption>
+            <thead>
+              <tr>
+                <th>Currency</th>
+                <th>Minimum Deposit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>USD</td>
+                <td>$20</td>
+              </tr>
+              <tr>
+                <td>EUR</td>
+                <td>€20</td>
+              </tr>
+              <tr>
+                <td>JPY</td>
+                <td>¥3,155</td>
+              </tr>
+              <tr>
+                <td>AUD</td>
+                <td>A$30</td>
+              </tr>
+              <tr>
+                <td>CAD</td>
+                <td>C$28</td>
+              </tr>
+              <tr>
+                <td>KRW</td>
+                <td>₩29,380</td>
+              </tr>
+              <tr>
+                <td>BRL</td>
+                <td>R$108</td>
+              </tr>
+              <tr>
+                <td>ARS</td>
+                <td>AR$29,300</td>
+              </tr>
+              <tr>
+                <td>INR</td>
+                <td>₹1,810</td>
+              </tr>
+              <tr>
+                <td>MXN</td>
+                <td>MX$360</td>
+              </tr>
+              <tr>
+                <td>NZD</td>
+                <td>NZ$35</td>
+              </tr>
+              <tr>
+                <td>CLP</td>
+                <td>CLP 18,350</td>
+              </tr>
+              <tr>
+                <td>BTC</td>
+                <td>0.00022 BTC</td>
+              </tr>
+              <tr>
+                <td>ETH</td>
+                <td>0.0064 ETH</td>
+              </tr>
+              <tr>
+                <td>USDT</td>
+                <td>20 USDT</td>
+              </tr>
+              <tr>
+                <td>USDC</td>
+                <td>20 USDC</td>
+              </tr>
+              <tr>
+                <td>LTC</td>
+                <td>0.26 LTC</td>
+              </tr>
+              <tr>
+                <td>DOGE</td>
+                <td>150 DOGE</td>
+              </tr>
+              <tr>
+                <td>TRX</td>
+                <td>70 TRX</td>
+              </tr>
+              <tr>
+                <td>XRP</td>
+                <td>10 XRP</td>
+              </tr>
+              <tr>
+                <td>EOS</td>
+                <td>4 EOS</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="play-now">
+            <a href="https://trustdice.win/?ref=u_all4wins" target="_blank" rel="nofollow sponsored" aria-label="Claim the Trustdice welcome bonus">
+              <button>Claim Bonus</button>
+            </a>
+          </div>
 
-<table>
-  <caption>TrustDice Sports Bonus maximum single bet by currency</caption>
-  <thead>
-    <tr>
-      <th>Currency</th>
-      <th>Maximum Single Bet</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr><td>USD</td><td>$250</td></tr>
-    <tr><td>EUR</td><td>€215</td></tr>
-    <tr><td>JPY</td><td>¥39,495</td></tr>
-    <tr><td>AUD</td><td>A$374</td></tr>
-    <tr><td>CAD</td><td>C$348</td></tr>
-    <tr><td>KRW</td><td>₩368,810</td></tr>
-    <tr><td>BRL</td><td>R$1,343</td></tr>
-    <tr><td>ARS</td><td>AR$357,403</td></tr>
-    <tr><td>INR</td><td>₹22,730</td></tr>
-    <tr><td>MXN</td><td>MX$4,411</td></tr>
-    <tr><td>NZD</td><td>NZ$431</td></tr>
-    <tr><td>CLP</td><td>CLP 229,360</td></tr>
-    <tr><td>BTC</td><td>0.0027 BTC</td></tr>
-    <tr><td>ETH</td><td>0.078 ETH</td></tr>
-    <tr><td>USDT</td><td>250 USDT</td></tr>
-    <tr><td>USDC</td><td>250 USDC</td></tr>
-    <tr><td>LTC</td><td>3.57 LTC</td></tr>
-    <tr><td>DOGE</td><td>1,956 DOGE</td></tr>
-    <tr><td>TRX</td><td>794 TRX</td></tr>
-    <tr><td>XRP</td><td>127 XRP</td></tr>
-    <tr><td>EOS</td><td>2,143 EOS</td></tr>
-  </tbody>
-</table>
+          <h3>TrustDice Sports Bonus Maximums</h3>
 
-<h3>Which Sports Bets Count?</h3>
+          <p>The maximum bonus is $500, with different equivalent maximum amounts depending on the deposit currency.</p>
 
-<p>Only real-money bets on <b>Basketball, Soccer, Baseball and Tennis</b> count toward the wagering requirement. Both single bets and combo bets can qualify, provided they meet the other promotion conditions.</p>
+          <table>
+            <caption>TrustDice Sports First Deposit Bonus maximum bonus by currency</caption>
+            <thead>
+              <tr>
+                <th>Currency</th>
+                <th>Maximum Bonus</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>USD</td>
+                <td>$500</td>
+              </tr>
+              <tr>
+                <td>EUR</td>
+                <td>€430</td>
+              </tr>
+              <tr>
+                <td>JPY</td>
+                <td>¥78,990</td>
+              </tr>
+              <tr>
+                <td>AUD</td>
+                <td>A$748</td>
+              </tr>
+              <tr>
+                <td>CAD</td>
+                <td>C$696</td>
+              </tr>
+              <tr>
+                <td>KRW</td>
+                <td>₩737,620</td>
+              </tr>
+              <tr>
+                <td>BRL</td>
+                <td>R$2,686</td>
+              </tr>
+              <tr>
+                <td>ARS</td>
+                <td>AR$714,806</td>
+              </tr>
+              <tr>
+                <td>INR</td>
+                <td>₹45,460</td>
+              </tr>
+              <tr>
+                <td>MXN</td>
+                <td>MX$8,822</td>
+              </tr>
+              <tr>
+                <td>NZD</td>
+                <td>NZ$862</td>
+              </tr>
+              <tr>
+                <td>CLP</td>
+                <td>CLP 458,720</td>
+              </tr>
+              <tr>
+                <td>BTC</td>
+                <td>0.0054 BTC</td>
+              </tr>
+              <tr>
+                <td>ETH</td>
+                <td>0.156 ETH</td>
+              </tr>
+              <tr>
+                <td>USDT</td>
+                <td>500 USDT</td>
+              </tr>
+              <tr>
+                <td>USDC</td>
+                <td>500 USDC</td>
+              </tr>
+              <tr>
+                <td>LTC</td>
+                <td>7.14 LTC</td>
+              </tr>
+              <tr>
+                <td>DOGE</td>
+                <td>3,912 DOGE</td>
+              </tr>
+              <tr>
+                <td>TRX</td>
+                <td>1,588 TRX</td>
+              </tr>
+              <tr>
+                <td>XRP</td>
+                <td>254 XRP</td>
+              </tr>
+              <tr>
+                <td>EOS</td>
+                <td>4,286 EOS</td>
+              </tr>
+            </tbody>
+          </table>
 
-<p>The minimum qualifying odds are <b>1.50</b>. At least five eligible bets must be settled before the bonus can be claimed. Global Combo Boost Template bets can qualify, while Non-Global Combo Boost bets do not count.</p>
+          <h3>Sports Bonus Maximum Single Bet</h3>
 
-<p>The following do not contribute toward wagering: <b>voided or pushed bets, cashed-out bets, system bets, unsettled bets, hedging or betting on both sides of the same market</b>. Bets placed using a risk-free bet or the freebet_refund, freebet_freemoney or freebet_no_risk offers are also excluded.</p>
+          <p>TrustDice sets a maximum qualifying single-bet amount of $250 or the equivalent. There is no minimum individual bet amount specified in the promotion rules.</p>
 
-<p>Turnover from <b>Outright Markets</b> and selections on <b>Asian Totals and Asian Handicap resulting in a half win or half loss</b> is also invalid.</p>
+          <table>
+            <caption>TrustDice Sports Bonus maximum single bet by currency</caption>
+            <thead>
+              <tr>
+                <th>Currency</th>
+                <th>Maximum Single Bet</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>USD</td>
+                <td>$250</td>
+              </tr>
+              <tr>
+                <td>EUR</td>
+                <td>€215</td>
+              </tr>
+              <tr>
+                <td>JPY</td>
+                <td>¥39,495</td>
+              </tr>
+              <tr>
+                <td>AUD</td>
+                <td>A$374</td>
+              </tr>
+              <tr>
+                <td>CAD</td>
+                <td>C$348</td>
+              </tr>
+              <tr>
+                <td>KRW</td>
+                <td>₩368,810</td>
+              </tr>
+              <tr>
+                <td>BRL</td>
+                <td>R$1,343</td>
+              </tr>
+              <tr>
+                <td>ARS</td>
+                <td>AR$357,403</td>
+              </tr>
+              <tr>
+                <td>INR</td>
+                <td>₹22,730</td>
+              </tr>
+              <tr>
+                <td>MXN</td>
+                <td>MX$4,411</td>
+              </tr>
+              <tr>
+                <td>NZD</td>
+                <td>NZ$431</td>
+              </tr>
+              <tr>
+                <td>CLP</td>
+                <td>CLP 229,360</td>
+              </tr>
+              <tr>
+                <td>BTC</td>
+                <td>0.0027 BTC</td>
+              </tr>
+              <tr>
+                <td>ETH</td>
+                <td>0.078 ETH</td>
+              </tr>
+              <tr>
+                <td>USDT</td>
+                <td>250 USDT</td>
+              </tr>
+              <tr>
+                <td>USDC</td>
+                <td>250 USDC</td>
+              </tr>
+              <tr>
+                <td>LTC</td>
+                <td>3.57 LTC</td>
+              </tr>
+              <tr>
+                <td>DOGE</td>
+                <td>1,956 DOGE</td>
+              </tr>
+              <tr>
+                <td>TRX</td>
+                <td>794 TRX</td>
+              </tr>
+              <tr>
+                <td>XRP</td>
+                <td>127 XRP</td>
+              </tr>
+              <tr>
+                <td>EOS</td>
+                <td>2,143 EOS</td>
+              </tr>
+            </tbody>
+          </table>
 
-<h3>How to Claim the Sports First Deposit Bonus</h3>
+          <h3>Which Sports Bets Count?</h3>
 
-<p>To claim the promotion, create a TrustDice account, select the Sports Deposit Bonus on the deposit page and make the qualifying first deposit. The system then generates the 100% sports bonus and displays it on the Bonus Page. The bonus remains locked while the wagering requirement is being completed.</p>
+          <p>
+            Only real-money bets on
+            <b>Basketball, Soccer, Baseball and Tennis</b>
+            count toward the wagering requirement. Both single bets and combo bets can qualify, provided they meet the other promotion conditions.
+          </p>
 
-<p>Players have <b>30 days</b> to complete the wagering requirement. After completing all conditions, the bonus must be claimed from the Bonus Page within <b>7 days</b>.</p>
+          <p>
+            The minimum qualifying odds are
+            <b>1.50</b>
+            . At least five eligible bets must be settled before the bonus can be claimed. Global Combo Boost Template bets can qualify, while Non-Global Combo Boost bets do not count.
+          </p>
 
-<h3>Withdrawals and Winnings</h3>
+          <p>
+            The following do not contribute toward wagering:
+            <b>voided or pushed bets, cashed-out bets, system bets, unsettled bets, hedging or betting on both sides of the same market</b>
+            . Bets placed using a risk-free bet or the freebet_refund, freebet_freemoney or freebet_no_risk offers are also excluded.
+          </p>
 
-<p>A withdrawal made before the wagering requirement is completed will cause the sports bonus to be forfeited. After the wagering requirement has been met, withdrawals do not affect the bonus.</p>
+          <p>
+            Turnover from
+            <b>Outright Markets</b>
+            and selections on
+            <b>Asian Totals and Asian Handicap resulting in a half win or half loss</b>
+            is also invalid.
+          </p>
 
-<p>TrustDice states that winnings generated while completing the wagering requirement are credited directly to the player's <b>real-money balance</b>. These winnings are not locked as bonus funds and can continue to be used for further eligible sports wagers.</p>
+          <h3>How to Claim the Sports First Deposit Bonus</h3>
 
-<h3>Sports Bonus and Risk-Free Bet</h3>
+          <p>To claim the promotion, create a TrustDice account, select the Sports Deposit Bonus on the deposit page and make the qualifying first deposit. The system then generates the 100% sports bonus and displays it on the Bonus Page. The bonus remains locked while the wagering requirement is being completed.</p>
 
-<p>The Sports First Deposit Bonus and the risk-free bet are mutually exclusive. Players who have already claimed and used the risk-free bet, or who still have an active risk-free bet, cannot participate in the Sports Deposit Bonus.</p>
+          <p>
+            Players have
+            <b>30 days</b>
+            to complete the wagering requirement. After completing all conditions, the bonus must be claimed from the Bonus Page within
+            <b>7 days</b>
+            .
+          </p>
 
-<p>Likewise, once a player has claimed the Sports Deposit Bonus or is participating in it, their first lost sports bets will not qualify for the risk-free bet.</p>
+          <h3>Withdrawals and Winnings</h3>
 
-<h2>4. Free Crypto Faucet</h2>
-<div class="review-img">
-  <img src="/img/news-banners/trustdice-free-crypto-faucet.webp" loading="lazy" alt="trustdice free crypto faucet" />
-</div>
-<p>Every registered player can claim free crypto from the Faucet page on a recurring timer, no deposit required.</p>
-<table>
-  <caption>TrustDice Free Crypto Faucet amounts</caption>
-  <thead>
-    <tr><th>Currency</th><th>Amount per Claim</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>BTC</td><td>0.00000034 BTC</td></tr>
-    <tr><td>ETH</td><td>0.00000826 ETH</td></tr>
-    <tr><td>USDT</td><td>0.025 USDT</td></tr>
-    <tr><td>USDC</td><td>0.025 USDC</td></tr>
-    <tr><td>LTC</td><td>0.0003 LTC</td></tr>
-    <tr><td>DOGE</td><td>0.08 DOGE</td></tr>
-    <tr><td>TRX</td><td>0.15 TRX</td></tr>
-    <tr><td>XRP</td><td>0.012 XRP</td></tr>
-    <tr><td>TXT</td><td>2 TXT</td></tr>
-    <tr><td>SOL</td><td>0.00034 SOL</td></tr>
-  </tbody>
-</table>
-<p>The base claim interval is <b>every 6 hours</b>, and it shortens as your Loyalty Club level increases, down to once every hour at the top Satoshi levels (see the Loyalty Club table below for exactly which level unlocks which interval). Faucet funds can be used on any game on the platform, including Dice, Crash, Casino, Live Casino, Sports, and Esports.</p>
+          <p>A withdrawal made before the wagering requirement is completed will cause the sports bonus to be forfeited. After the wagering requirement has been met, withdrawals do not affect the bonus.</p>
 
-<h2>5. Loyalty Club (Level System)</h2>
-<div class="review-img">
-  <img src="/img/news-banners/trustdice-loyalty-club.webp" loading="lazy" alt="trustdice loyalty club vip" />
-</div>
-<p>TrustDice runs a 35-level Loyalty Club, from Shell (Level 1) up to Satoshi (Level 35), with each level unlocking a specific mix of perks: a one-time Level-Up Bonus, a faster Faucet Interval, and progressively unlocked Instant, Weekly, and Monthly Rakeback. Level Points are earned on every real-money bet, calculated as Bet Amount (in USD) × Game Contribution Ratio — Originals and most Casino games contribute 100% (a few games contribute only 10%), while Sports bets contribute 200%, meaning a $1 sports bet earns 2 Level Points. Bets placed with bonus funds or Free Spins don't count toward Level Points.</p>
+          <p>
+            TrustDice states that winnings generated while completing the wagering requirement are credited directly to the player's
+            <b>real-money balance</b>
+            . These winnings are not locked as bonus funds and can continue to be used for further eligible sports wagers.
+          </p>
 
-<table>
-  <caption>TrustDice Loyalty Club level breakdown</caption>
-  <thead>
-    <tr><th>Level</th><th>Points Needed</th><th>Level-Up Bonus</th><th>Faucet Interval</th><th>Instant Rakeback</th><th>Weekly Rakeback</th><th>Monthly Rakeback</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Lv.1 (Shell)</td><td>0</td><td>—</td><td>6 Hours</td><td>—</td><td>—</td><td>—</td></tr>
-    <tr><td>Lv.2</td><td>100</td><td>$0.4</td><td>6 Hours</td><td>—</td><td>—</td><td>—</td></tr>
-    <tr><td>Lv.3</td><td>300</td><td>$1</td><td>6 Hours</td><td>—</td><td>—</td><td>—</td></tr>
-    <tr><td>Lv.4</td><td>1,000</td><td>$2</td><td>6 Hours</td><td>—</td><td>—</td><td>—</td></tr>
-    <tr><td>Lv.5</td><td>3,000</td><td>$3</td><td>6 Hours</td><td>—</td><td>—</td><td>—</td></tr>
-    <tr><td>Lv.6</td><td>5,000</td><td>$4</td><td>6 Hours</td><td>—</td><td>—</td><td>—</td></tr>
-    <tr><td>Lv.7 (Crab)</td><td>10,000</td><td>$5</td><td>6 Hours</td><td>0.5%</td><td>—</td><td>—</td></tr>
-    <tr><td>Lv.8</td><td>20,000</td><td>$6</td><td>6 Hours</td><td>0.5%</td><td>—</td><td>—</td></tr>
-    <tr><td>Lv.9</td><td>35,000</td><td>$8</td><td>6 Hours</td><td>0.5%</td><td>—</td><td>—</td></tr>
-    <tr><td>Lv.10</td><td>50,000</td><td>$9</td><td>6 Hours</td><td>0.5%</td><td>—</td><td>—</td></tr>
-    <tr><td>Lv.11</td><td>80,000</td><td>$10</td><td>6 Hours</td><td>1%</td><td>—</td><td>—</td></tr>
-    <tr><td>Lv.12</td><td>110,000</td><td>$13</td><td>6 Hours</td><td>1%</td><td>—</td><td>—</td></tr>
-    <tr><td>Lv.13</td><td>140,000</td><td>$16</td><td>6 Hours</td><td>1%</td><td>—</td><td>—</td></tr>
-    <tr><td>Lv.14</td><td>170,000</td><td>$20</td><td>6 Hours</td><td>1%</td><td>—</td><td>—</td></tr>
-    <tr><td>Lv.15 (Octopus)</td><td>230,000</td><td>$25</td><td>6 Hours</td><td>1%</td><td>1%</td><td>—</td></tr>
-    <tr><td>Lv.16</td><td>290,000</td><td>$30</td><td>6 Hours</td><td>1%</td><td>1%</td><td>—</td></tr>
-    <tr><td>Lv.17</td><td>350,000</td><td>$35</td><td>6 Hours</td><td>1%</td><td>1%</td><td>—</td></tr>
-    <tr><td>Lv.18</td><td>410,000</td><td>$40</td><td>6 Hours</td><td>1%</td><td>1%</td><td>—</td></tr>
-    <tr><td>Lv.19</td><td>500,000</td><td>$50</td><td>6 Hours</td><td>1.5%</td><td>1.5%</td><td>—</td></tr>
-    <tr><td>Lv.20 (Dolphin)</td><td>590,000</td><td>$60</td><td>6 Hours</td><td>1.5%</td><td>1.5%</td><td>—</td></tr>
-    <tr><td>Lv.21</td><td>680,000</td><td>$70</td><td>6 Hours</td><td>1.5%</td><td>1.5%</td><td>—</td></tr>
-    <tr><td>Lv.22</td><td>770,000</td><td>$80</td><td>6 Hours</td><td>1.5%</td><td>1.5%</td><td>—</td></tr>
-    <tr><td>Lv.23 (Shark)</td><td>890,000</td><td>$100</td><td>5 Hours</td><td>1.5%</td><td>1.5%</td><td>1.5%</td></tr>
-    <tr><td>Lv.24</td><td>1,010,000</td><td>$110</td><td>5 Hours</td><td>1.5%</td><td>1.5%</td><td>1.5%</td></tr>
-    <tr><td>Lv.25</td><td>1,130,000</td><td>$120</td><td>5 Hours</td><td>1.5%</td><td>1.5%</td><td>1.5%</td></tr>
-    <tr><td>Lv.26</td><td>1,250,000</td><td>$130</td><td>5 Hours</td><td>1.5%</td><td>1.5%</td><td>1.5%</td></tr>
-    <tr><td>Lv.27</td><td>1,400,000</td><td>$150</td><td>4 Hours</td><td>1.8%</td><td>1.8%</td><td>1.8%</td></tr>
-    <tr><td>Lv.28</td><td>1,550,000</td><td>$160</td><td>4 Hours</td><td>1.8%</td><td>1.8%</td><td>1.8%</td></tr>
-    <tr><td>Lv.29</td><td>1,700,000</td><td>$170</td><td>4 Hours</td><td>1.8%</td><td>1.8%</td><td>1.8%</td></tr>
-    <tr><td>Lv.30</td><td>1,850,000</td><td>$180</td><td>4 Hours</td><td>1.8%</td><td>1.8%</td><td>1.8%</td></tr>
-    <tr><td>Lv.31 (Whale)</td><td>2,000,000</td><td>$190</td><td>3 Hours</td><td>2.4%</td><td>2.4%</td><td>2.4%</td></tr>
-    <tr><td>Lv.32</td><td>2,500,000</td><td>$200</td><td>2 Hours</td><td>4%</td><td>4%</td><td>4%</td></tr>
-    <tr><td>Lv.33 (Satoshi)</td><td>3,500,000</td><td>$250</td><td>1 Hour</td><td>4.5%</td><td>4.5%</td><td>4.5%</td></tr>
-    <tr><td>Lv.34</td><td>10,000,000</td><td>$300</td><td>1 Hour</td><td>6%</td><td>6%</td><td>6%</td></tr>
-    <tr><td>Lv.35</td><td>20,000,000</td><td>$500</td><td>1 Hour</td><td>7%</td><td>7%</td><td>7%</td></tr>
-  </tbody>
-</table>
-<p>Levels 23 and above also unlock a Monthly Bonus on top of the three Rakeback types. TrustDice's own VIP materials additionally describe higher-tier perks such as a dedicated VIP host from the Satoshi level, cashback framed as reaching "up to 20%," and a VIP Status Match program for players transferring their rank from another casino by emailing vip@trustdice.win with proof of their existing VIP status. These higher-tier perks are described in TrustDice's promotional VIP pages rather than shown as a line item in the Level table itself, so treat the structured table above as the precise mechanic and the host/status-match perks as qualitative benefits layered on top at the top tiers.</p>
-<div class="play-now">
-  <a href="https://trustdice.win/?ref=u_all4wins" target="_blank" rel="nofollow sponsored" aria-label="Claim the Trustdice welcome bonus">
-    <button>Claim Bonus</button>
-  </a>
-</div>
+          <h3>Sports Bonus and Risk-Free Bet</h3>
 
-<h2>6. Task & Social Rewards</h2>
+          <p>The Sports First Deposit Bonus and the risk-free bet are mutually exclusive. Players who have already claimed and used the risk-free bet, or who still have an active risk-free bet, cannot participate in the Sports Deposit Bonus.</p>
 
-<div class="review-img">
-  <img src="/img/news-banners/trustdice-tasks.webp" loading="lazy" alt="trustdice daily rewards and tasks" />
-</div>
-<p>TrustDice runs a separate rewards panel for one-time account and social actions, each earning TXT tokens and level points.</p>
-<table>
-  <caption>TrustDice Featured and Social Rewards</caption>
-  <thead>
-    <tr><th>Category</th><th>Task</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Featured Rewards</td><td>Daily login (first login of the day)</td></tr>
-    <tr><td>Featured Rewards</td><td>Set up email</td></tr>
-    <tr><td>Featured Rewards</td><td>Make your first deposit</td></tr>
-    <tr><td>Featured Rewards</td><td>Enable 2FA</td></tr>
-    <tr><td>Social Rewards</td><td>Follow on Twitter/X (@TrustDice)</td></tr>
-    <tr><td>Social Rewards</td><td>Join the Telegram channel (trustdicenews)</td></tr>
-    <tr><td>Social Rewards</td><td>Follow on TikTok (trustdice)</td></tr>
-    <tr><td>Social Rewards</td><td>Follow on Instagram (trustdice.win)</td></tr>
-    <tr><td>Social Rewards</td><td>Follow on Facebook (TrustDice)</td></tr>
-    <tr><td>Social Rewards</td><td>Subscribe on YouTube (Trust dice)</td></tr>
-    <tr><td>Social Rewards</td><td>Subscribe on Discord (Trust dice)</td></tr>
-  </tbody>
-</table>
-<p>Separately, TrustDice's Daily Login feature lets players complete simple daily tasks for up to 30 TXT tokens and 30 level points per day.</p>
+          <p>Likewise, once a player has claimed the Sports Deposit Bonus or is participating in it, their first lost sports bets will not qualify for the risk-free bet.</p>
 
+          <h2>4. Free Crypto Faucet</h2>
+          <div class="review-img">
+            <img src="/img/news-banners/trustdice-free-crypto-faucet.webp" loading="lazy" alt="trustdice free crypto faucet" />
+          </div>
+          <p>Every registered player can claim free crypto from the Faucet page on a recurring timer, no deposit required.</p>
+          <table>
+            <caption>TrustDice Free Crypto Faucet amounts</caption>
+            <thead>
+              <tr>
+                <th>Currency</th>
+                <th>Amount per Claim</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>BTC</td>
+                <td>0.00000034 BTC</td>
+              </tr>
+              <tr>
+                <td>ETH</td>
+                <td>0.00000826 ETH</td>
+              </tr>
+              <tr>
+                <td>USDT</td>
+                <td>0.025 USDT</td>
+              </tr>
+              <tr>
+                <td>USDC</td>
+                <td>0.025 USDC</td>
+              </tr>
+              <tr>
+                <td>LTC</td>
+                <td>0.0003 LTC</td>
+              </tr>
+              <tr>
+                <td>DOGE</td>
+                <td>0.08 DOGE</td>
+              </tr>
+              <tr>
+                <td>TRX</td>
+                <td>0.15 TRX</td>
+              </tr>
+              <tr>
+                <td>XRP</td>
+                <td>0.012 XRP</td>
+              </tr>
+              <tr>
+                <td>TXT</td>
+                <td>2 TXT</td>
+              </tr>
+              <tr>
+                <td>SOL</td>
+                <td>0.00034 SOL</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            The base claim interval is
+            <b>every 6 hours</b>
+            , and it shortens as your Loyalty Club level increases, down to once every hour at the top Satoshi levels (see the Loyalty Club table below for exactly which level unlocks which interval). Faucet funds can be used on any game on the platform, including Dice, Crash, Casino, Live Casino, Sports, and Esports.
+          </p>
 
-<h2>7. TXT Token and Play-to-Earn</h2>
-<p>TXT is TrustDice's native cryptocurrency, built on the EOS blockchain, with a fixed total supply of <b>5 billion tokens</b>. Beyond betting, TXT holders can stake it for a share of daily crypto dividends.</p>
- 
-<h3>TXT Allocation</h3>
-<table>
-  <caption>TXT total supply allocation</caption>
-  <thead>
-    <tr><th>Category</th><th>Share</th><th>Description</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Claim (Play-to-Earn)</td><td>50%</td><td>Rewarded to players through the Play-to-Earn mechanism</td></tr>
-    <tr><td>Team Incentive</td><td>20%</td><td>Reserved for the development team, 4-year lockup</td></tr>
-    <tr><td>Strategic Partners</td><td>10%</td><td>Allocated to strategic partners, also 4-year lockup</td></tr>
-    <tr><td>Bounty</td><td>10%</td><td>Community participation and marketing programs</td></tr>
-    <tr><td>Token Sale</td><td>10%</td><td>Initial token sale for early adopters</td></tr>
-  </tbody>
-</table>
- 
-<h3>Release Schedule</h3>
-<p>The Play-to-Earn portion (2.5 billion TXT, 50% of total supply) releases on a half-life decay schedule: each period lasts 250 days, and the daily release amount halves from one period to the next.</p>
-<table>
-  <caption>TXT half-life release schedule</caption>
-  <thead>
-    <tr><th>Period</th><th>Days</th><th>TXT Released</th><th>Share of Total Supply</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>1</td><td>1–250</td><td>1.25 billion</td><td>25%</td></tr>
-    <tr><td>2</td><td>251–500</td><td>0.625 billion</td><td>12.5%</td></tr>
-    <tr><td>3</td><td>501–750</td><td>0.3125 billion</td><td>6.25%</td></tr>
-    <tr><td>4</td><td>751–1000</td><td>0.1563 billion</td><td>3.125%</td></tr>
-  </tbody>
-</table>
-<p>In Period 1, that works out to 5,000,000 TXT released per day on average.</p>
- 
-<h3>How Claim Points and Daily TXT Rewards Work</h3>
+          <h2>5. Loyalty Club (Level System)</h2>
+          <div class="review-img">
+            <img src="/img/news-banners/trustdice-loyalty-club.webp" loading="lazy" alt="trustdice loyalty club vip" />
+          </div>
+          <p>TrustDice runs a 35-level Loyalty Club, from Shell (Level 1) up to Satoshi (Level 35), with each level unlocking a specific mix of perks: a one-time Level-Up Bonus, a faster Faucet Interval, and progressively unlocked Instant, Weekly, and Monthly Rakeback. Level Points are earned on every real-money bet, calculated as Bet Amount (in USD) × Game Contribution Ratio — Originals and most Casino games contribute 100% (a few games contribute only 10%), while Sports bets contribute 200%, meaning a $1 sports bet earns 2 Level Points. Bets placed with bonus funds or Free Spins don't count toward Level Points.</p>
 
-<div class="review-img">
-  <img src="/img/news-banners/trsutdice-txt-claim.webp" loading="lazy" alt="trustdice txt token claim" />
-</div>
-<p>Every real-money bet generates Claim Points, win or lose. These points determine your share of that day's released TXT:</p>
-<p><b>Claim Points = Bet Amount (USD) × Game Percentage × (1 + Bonus Percentage) × 20</b></p>
-<table>
-  <caption>Game percentage used in the Claim Points formula</caption>
-  <thead>
-    <tr><th>Game Type</th><th>Percentage</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Dice</td><td>1.5%</td></tr>
-    <tr><td>Crash</td><td>1.5%</td></tr>
-    <tr><td>Sports</td><td>3%</td></tr>
-    <tr><td>Casino</td><td>3%</td></tr>
-  </tbody>
-</table>
-<p>At 09:00 UTC daily, that day's Play-to-Earn round closes and TXT is distributed based on each player's share of total Claim Points, then every player's Claim Points reset to zero. For example, if there's 2,500,000 TXT to distribute on a given day and total Claim Points across all players is 1,000, a player holding 10 Claim Points would receive (10 × 2,500,000) ÷ 1,000 = <b>25,000 TXT</b>.</p>
- 
-<h3>Bonus Percentage (Boosting Your Claim Points via Staking)</h3>
-<p>The "Bonus Percentage" in the formula above starts at 0% and increases based on how much TXT you have staked before 08:00 UTC the previous day. A higher Bonus Percentage means your bets generate Claim Points faster.</p>
-<table>
-  <caption>TXT staked vs. Bonus Percentage tier</caption>
-  <thead>
-    <tr><th>TXT Staked</th><th>Bonus Percentage</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>3,000+</td><td>5%</td></tr>
-    <tr><td>10,000+</td><td>10%</td></tr>
-    <tr><td>30,000+</td><td>14%</td></tr>
-    <tr><td>50,000+</td><td>18%</td></tr>
-    <tr><td>100,000+</td><td>22%</td></tr>
-    <tr><td>500,000+</td><td>25%</td></tr>
-    <tr><td>5,000,000+</td><td>28%</td></tr>
-    <tr><td>50,000,000+</td><td>30%</td></tr>
-  </tbody>
-</table>
- 
-<h3>Staking TXT for Daily Dividends</h3>
-<div class="review-img">
-  <img src="/img/news-banners/trustdice-txt-stake.webp" loading="lazy" alt="trustdice txt token claim" />
-</div>
-<p>Separately from the Bonus Percentage mechanic, staked TXT also qualifies for a share of daily dividends paid from a staking pool. <b>Worth flagging:</b> TrustDice's own site states the staking pool size two different ways in different places — as 50% of Dice game profits in one description and 10% of Dice game profits in another, more detailed section. Similarly, the daily distribution time is given as both 09:00 UTC and 10:00 UTC in different spots. Until you confirm which is current directly on the Stake tab of the TXT page, don't present either figure as the definitive one. What is consistent across both versions: 1% each of EOS, BTC, ETH, and USDT from the pool is distributed daily to TXT holders in proportion to their staked amount, and only staked TXT qualifies.</p>
-<p>While staked, TXT can't be used to play games, tip other players, or be withdrawn. To access it again, you first click "Unstake," wait <b>72 hours</b>, then perform a separate "Refund" action to return the tokens to your usable balance.</p>
- 
-<h3>Claim Points Eligibility</h3>
-<p>Only real-money bets placed in JPY, EUR, BTC, ETH, EOS, USDT, USDC, LTC, DOGE, or TRX generate Claim Points. Bets placed with bonus funds or Free Spins don't count. A number of specific games are excluded from the Play-to-Earn promotion entirely (TrustDice names titles like Platinum Lightning Deluxe and Battle for Atlantis as examples), with most non-slot casino and live casino games excluded broadly — slots are the main category that reliably counts.</p>
- 
-<h3>Other Ways to Earn TXT</h3>
-<ul>
-  <li>Playing Dice, Crash, Casino, Sports, or Esports with eligible real-money bets (the Play-to-Earn/Claim mechanism above)</li>
-  <li>Buying TXT directly on the Uniswap decentralized exchange</li>
-  <li>Claiming it from the Free Crypto Faucet (2 TXT per claim, see the Faucet section above)</li>
-  <li>Reaching higher Loyalty Club levels or completing specific tasks that reward TXT</li>
-</ul>
- 
+          <table>
+            <caption>TrustDice Loyalty Club level breakdown</caption>
+            <thead>
+              <tr>
+                <th>Level</th>
+                <th>Points Needed</th>
+                <th>Level-Up Bonus</th>
+                <th>Faucet Interval</th>
+                <th>Instant Rakeback</th>
+                <th>Weekly Rakeback</th>
+                <th>Monthly Rakeback</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Lv.1 (Shell)</td>
+                <td>0</td>
+                <td>—</td>
+                <td>6 Hours</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Lv.2</td>
+                <td>100</td>
+                <td>$0.4</td>
+                <td>6 Hours</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Lv.3</td>
+                <td>300</td>
+                <td>$1</td>
+                <td>6 Hours</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Lv.4</td>
+                <td>1,000</td>
+                <td>$2</td>
+                <td>6 Hours</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Lv.5</td>
+                <td>3,000</td>
+                <td>$3</td>
+                <td>6 Hours</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Lv.6</td>
+                <td>5,000</td>
+                <td>$4</td>
+                <td>6 Hours</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Lv.7 (Crab)</td>
+                <td>10,000</td>
+                <td>$5</td>
+                <td>6 Hours</td>
+                <td>0.5%</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Lv.8</td>
+                <td>20,000</td>
+                <td>$6</td>
+                <td>6 Hours</td>
+                <td>0.5%</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Lv.9</td>
+                <td>35,000</td>
+                <td>$8</td>
+                <td>6 Hours</td>
+                <td>0.5%</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Lv.10</td>
+                <td>50,000</td>
+                <td>$9</td>
+                <td>6 Hours</td>
+                <td>0.5%</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Lv.11</td>
+                <td>80,000</td>
+                <td>$10</td>
+                <td>6 Hours</td>
+                <td>1%</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Lv.12</td>
+                <td>110,000</td>
+                <td>$13</td>
+                <td>6 Hours</td>
+                <td>1%</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Lv.13</td>
+                <td>140,000</td>
+                <td>$16</td>
+                <td>6 Hours</td>
+                <td>1%</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Lv.14</td>
+                <td>170,000</td>
+                <td>$20</td>
+                <td>6 Hours</td>
+                <td>1%</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Lv.15 (Octopus)</td>
+                <td>230,000</td>
+                <td>$25</td>
+                <td>6 Hours</td>
+                <td>1%</td>
+                <td>1%</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Lv.16</td>
+                <td>290,000</td>
+                <td>$30</td>
+                <td>6 Hours</td>
+                <td>1%</td>
+                <td>1%</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Lv.17</td>
+                <td>350,000</td>
+                <td>$35</td>
+                <td>6 Hours</td>
+                <td>1%</td>
+                <td>1%</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Lv.18</td>
+                <td>410,000</td>
+                <td>$40</td>
+                <td>6 Hours</td>
+                <td>1%</td>
+                <td>1%</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Lv.19</td>
+                <td>500,000</td>
+                <td>$50</td>
+                <td>6 Hours</td>
+                <td>1.5%</td>
+                <td>1.5%</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Lv.20 (Dolphin)</td>
+                <td>590,000</td>
+                <td>$60</td>
+                <td>6 Hours</td>
+                <td>1.5%</td>
+                <td>1.5%</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Lv.21</td>
+                <td>680,000</td>
+                <td>$70</td>
+                <td>6 Hours</td>
+                <td>1.5%</td>
+                <td>1.5%</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Lv.22</td>
+                <td>770,000</td>
+                <td>$80</td>
+                <td>6 Hours</td>
+                <td>1.5%</td>
+                <td>1.5%</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Lv.23 (Shark)</td>
+                <td>890,000</td>
+                <td>$100</td>
+                <td>5 Hours</td>
+                <td>1.5%</td>
+                <td>1.5%</td>
+                <td>1.5%</td>
+              </tr>
+              <tr>
+                <td>Lv.24</td>
+                <td>1,010,000</td>
+                <td>$110</td>
+                <td>5 Hours</td>
+                <td>1.5%</td>
+                <td>1.5%</td>
+                <td>1.5%</td>
+              </tr>
+              <tr>
+                <td>Lv.25</td>
+                <td>1,130,000</td>
+                <td>$120</td>
+                <td>5 Hours</td>
+                <td>1.5%</td>
+                <td>1.5%</td>
+                <td>1.5%</td>
+              </tr>
+              <tr>
+                <td>Lv.26</td>
+                <td>1,250,000</td>
+                <td>$130</td>
+                <td>5 Hours</td>
+                <td>1.5%</td>
+                <td>1.5%</td>
+                <td>1.5%</td>
+              </tr>
+              <tr>
+                <td>Lv.27</td>
+                <td>1,400,000</td>
+                <td>$150</td>
+                <td>4 Hours</td>
+                <td>1.8%</td>
+                <td>1.8%</td>
+                <td>1.8%</td>
+              </tr>
+              <tr>
+                <td>Lv.28</td>
+                <td>1,550,000</td>
+                <td>$160</td>
+                <td>4 Hours</td>
+                <td>1.8%</td>
+                <td>1.8%</td>
+                <td>1.8%</td>
+              </tr>
+              <tr>
+                <td>Lv.29</td>
+                <td>1,700,000</td>
+                <td>$170</td>
+                <td>4 Hours</td>
+                <td>1.8%</td>
+                <td>1.8%</td>
+                <td>1.8%</td>
+              </tr>
+              <tr>
+                <td>Lv.30</td>
+                <td>1,850,000</td>
+                <td>$180</td>
+                <td>4 Hours</td>
+                <td>1.8%</td>
+                <td>1.8%</td>
+                <td>1.8%</td>
+              </tr>
+              <tr>
+                <td>Lv.31 (Whale)</td>
+                <td>2,000,000</td>
+                <td>$190</td>
+                <td>3 Hours</td>
+                <td>2.4%</td>
+                <td>2.4%</td>
+                <td>2.4%</td>
+              </tr>
+              <tr>
+                <td>Lv.32</td>
+                <td>2,500,000</td>
+                <td>$200</td>
+                <td>2 Hours</td>
+                <td>4%</td>
+                <td>4%</td>
+                <td>4%</td>
+              </tr>
+              <tr>
+                <td>Lv.33 (Satoshi)</td>
+                <td>3,500,000</td>
+                <td>$250</td>
+                <td>1 Hour</td>
+                <td>4.5%</td>
+                <td>4.5%</td>
+                <td>4.5%</td>
+              </tr>
+              <tr>
+                <td>Lv.34</td>
+                <td>10,000,000</td>
+                <td>$300</td>
+                <td>1 Hour</td>
+                <td>6%</td>
+                <td>6%</td>
+                <td>6%</td>
+              </tr>
+              <tr>
+                <td>Lv.35</td>
+                <td>20,000,000</td>
+                <td>$500</td>
+                <td>1 Hour</td>
+                <td>7%</td>
+                <td>7%</td>
+                <td>7%</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>Levels 23 and above also unlock a Monthly Bonus on top of the three Rakeback types. TrustDice's own VIP materials additionally describe higher-tier perks such as a dedicated VIP host from the Satoshi level, cashback framed as reaching "up to 20%," and a VIP Status Match program for players transferring their rank from another casino by emailing vip@trustdice.win with proof of their existing VIP status. These higher-tier perks are described in TrustDice's promotional VIP pages rather than shown as a line item in the Level table itself, so treat the structured table above as the precise mechanic and the host/status-match perks as qualitative benefits layered on top at the top tiers.</p>
+          <div class="play-now">
+            <a href="https://trustdice.win/?ref=u_all4wins" target="_blank" rel="nofollow sponsored" aria-label="Claim the Trustdice welcome bonus">
+              <button>Claim Bonus</button>
+            </a>
+          </div>
 
-<h2>8. Referral Program</h2>
-<p>Inviting friends earns you <b>50% commission</b> on every Faucet claim they make — for example, if a referred friend claims 0.5 USDT from the faucet, you receive 0.25 USDT as commission. Your friend's reward isn't reduced by this; the commission is paid to you separately. TrustDice checks for duplicate or fake accounts and won't pay referral commission on those, and reserves the right to change the referral program's terms at any time.</p>
+          <h2>6. Task & Social Rewards</h2>
 
-<h2>Play Responsibly</h2>
-<p>TrustDice is restricted to players 18 and older, or the legal gambling age in their jurisdiction if higher. Bonus offers carry real terms and wagering requirements, so only deposit what you can afford to lose, and check the specific terms on each bonus before activating it.</p>
+          <div class="review-img">
+            <img src="/img/news-banners/trustdice-tasks.webp" loading="lazy" alt="trustdice daily rewards and tasks" />
+          </div>
+          <p>TrustDice runs a separate rewards panel for one-time account and social actions, each earning TXT tokens and level points.</p>
+          <table>
+            <caption>TrustDice Featured and Social Rewards</caption>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Task</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Featured Rewards</td>
+                <td>Daily login (first login of the day)</td>
+              </tr>
+              <tr>
+                <td>Featured Rewards</td>
+                <td>Set up email</td>
+              </tr>
+              <tr>
+                <td>Featured Rewards</td>
+                <td>Make your first deposit</td>
+              </tr>
+              <tr>
+                <td>Featured Rewards</td>
+                <td>Enable 2FA</td>
+              </tr>
+              <tr>
+                <td>Social Rewards</td>
+                <td>Follow on Twitter/X (@TrustDice)</td>
+              </tr>
+              <tr>
+                <td>Social Rewards</td>
+                <td>Join the Telegram channel (trustdicenews)</td>
+              </tr>
+              <tr>
+                <td>Social Rewards</td>
+                <td>Follow on TikTok (trustdice)</td>
+              </tr>
+              <tr>
+                <td>Social Rewards</td>
+                <td>Follow on Instagram (trustdice.win)</td>
+              </tr>
+              <tr>
+                <td>Social Rewards</td>
+                <td>Follow on Facebook (TrustDice)</td>
+              </tr>
+              <tr>
+                <td>Social Rewards</td>
+                <td>Subscribe on YouTube (Trust dice)</td>
+              </tr>
+              <tr>
+                <td>Social Rewards</td>
+                <td>Subscribe on Discord (Trust dice)</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>Separately, TrustDice's Daily Login feature lets players complete simple daily tasks for up to 30 TXT tokens and 30 level points per day.</p>
 
-<h2>FAQ</h2>
+          <h2>7. TXT Token and Play-to-Earn</h2>
+          <p>
+            TXT is TrustDice's native cryptocurrency, built on the EOS blockchain, with a fixed total supply of
+            <b>5 billion tokens</b>
+            . Beyond betting, TXT holders can stake it for a share of daily crypto dividends.
+          </p>
 
-<p><b>How much is the TrustDice Welcome Bonus worth?</b></p>
-<p>Up to 500% total across three deposits (200% / 100% / 200%), each capped at $30,000, plus 100 Free Spins (20/30/50 across the three deposits). A minimum deposit of $10 activates each stage.</p>
- 
-<p><b>Can I get a bonus without depositing?</b></p>
-<p>Yes. TrustDice offers a No Deposit Bonus in your choice of 19 supported currencies, claimed after verifying your email, plus a recurring Free Crypto Faucet claimable every 6 hours without any deposit.</p>
- 
-<p><b>How does the Loyalty Club work?</b></p>
-<p>You earn Level Points on every real-money bet (1 point per $1 on Originals/Casino games, 2 points per $1 on Sports), climbing through 35 levels from Shell to Satoshi. Higher levels unlock a one-time Level-Up Bonus, a shorter Faucet claim interval, and progressively unlock Instant, Weekly, and Monthly Rakeback.</p>
- 
-<p><b>At what level do I start earning Rakeback?</b></p>
-<p>Instant Rakeback unlocks at Level 7 (Crab), Weekly Rakeback at Level 15 (Octopus), and Monthly Rakeback plus a Monthly Bonus at Level 23 (Shark).</p>
- 
-<p><b>What is the TXT token used for?</b></p>
-<p>TXT is TrustDice's native token, earned through gameplay via a Claim Points system and claimable daily. It can be staked for a share of 50% of Dice game profits, or purchased separately on Uniswap.</p>
- 
-<p><b>How much can I earn through the referral program?</b></p>
-<p>50% commission on every Faucet claim made by someone you've referred, paid on top of their own reward rather than deducted from it.</p>
- <div class="play-now">
-          <a href="https://trustdice.win/?ref=u_all4wins" aria-label="Read more about trustdice casino"><button>Play Now</button></a>
-        </div>
+          <h3>TXT Allocation</h3>
+          <table>
+            <caption>TXT total supply allocation</caption>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Share</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Claim (Play-to-Earn)</td>
+                <td>50%</td>
+                <td>Rewarded to players through the Play-to-Earn mechanism</td>
+              </tr>
+              <tr>
+                <td>Team Incentive</td>
+                <td>20%</td>
+                <td>Reserved for the development team, 4-year lockup</td>
+              </tr>
+              <tr>
+                <td>Strategic Partners</td>
+                <td>10%</td>
+                <td>Allocated to strategic partners, also 4-year lockup</td>
+              </tr>
+              <tr>
+                <td>Bounty</td>
+                <td>10%</td>
+                <td>Community participation and marketing programs</td>
+              </tr>
+              <tr>
+                <td>Token Sale</td>
+                <td>10%</td>
+                <td>Initial token sale for early adopters</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Release Schedule</h3>
+          <p>The Play-to-Earn portion (2.5 billion TXT, 50% of total supply) releases on a half-life decay schedule: each period lasts 250 days, and the daily release amount halves from one period to the next.</p>
+          <table>
+            <caption>TXT half-life release schedule</caption>
+            <thead>
+              <tr>
+                <th>Period</th>
+                <th>Days</th>
+                <th>TXT Released</th>
+                <th>Share of Total Supply</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>1–250</td>
+                <td>1.25 billion</td>
+                <td>25%</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>251–500</td>
+                <td>0.625 billion</td>
+                <td>12.5%</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>501–750</td>
+                <td>0.3125 billion</td>
+                <td>6.25%</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>751–1000</td>
+                <td>0.1563 billion</td>
+                <td>3.125%</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>In Period 1, that works out to 5,000,000 TXT released per day on average.</p>
+
+          <h3>How Claim Points and Daily TXT Rewards Work</h3>
+
+          <div class="review-img">
+            <img src="/img/news-banners/trsutdice-txt-claim.webp" loading="lazy" alt="trustdice txt token claim" />
+          </div>
+          <p>Every real-money bet generates Claim Points, win or lose. These points determine your share of that day's released TXT:</p>
+          <p><b>Claim Points = Bet Amount (USD) × Game Percentage × (1 + Bonus Percentage) × 20</b></p>
+          <table>
+            <caption>Game percentage used in the Claim Points formula</caption>
+            <thead>
+              <tr>
+                <th>Game Type</th>
+                <th>Percentage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Dice</td>
+                <td>1.5%</td>
+              </tr>
+              <tr>
+                <td>Crash</td>
+                <td>1.5%</td>
+              </tr>
+              <tr>
+                <td>Sports</td>
+                <td>3%</td>
+              </tr>
+              <tr>
+                <td>Casino</td>
+                <td>3%</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            At 09:00 UTC daily, that day's Play-to-Earn round closes and TXT is distributed based on each player's share of total Claim Points, then every player's Claim Points reset to zero. For example, if there's 2,500,000 TXT to distribute on a given day and total Claim Points across all players is 1,000, a player holding 10 Claim Points would receive (10 × 2,500,000) ÷ 1,000 =
+            <b>25,000 TXT</b>
+            .
+          </p>
+
+          <h3>Bonus Percentage (Boosting Your Claim Points via Staking)</h3>
+          <p>The "Bonus Percentage" in the formula above starts at 0% and increases based on how much TXT you have staked before 08:00 UTC the previous day. A higher Bonus Percentage means your bets generate Claim Points faster.</p>
+          <table>
+            <caption>TXT staked vs. Bonus Percentage tier</caption>
+            <thead>
+              <tr>
+                <th>TXT Staked</th>
+                <th>Bonus Percentage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>3,000+</td>
+                <td>5%</td>
+              </tr>
+              <tr>
+                <td>10,000+</td>
+                <td>10%</td>
+              </tr>
+              <tr>
+                <td>30,000+</td>
+                <td>14%</td>
+              </tr>
+              <tr>
+                <td>50,000+</td>
+                <td>18%</td>
+              </tr>
+              <tr>
+                <td>100,000+</td>
+                <td>22%</td>
+              </tr>
+              <tr>
+                <td>500,000+</td>
+                <td>25%</td>
+              </tr>
+              <tr>
+                <td>5,000,000+</td>
+                <td>28%</td>
+              </tr>
+              <tr>
+                <td>50,000,000+</td>
+                <td>30%</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Staking TXT for Daily Dividends</h3>
+          <div class="review-img">
+            <img src="/img/news-banners/trustdice-txt-stake.webp" loading="lazy" alt="trustdice txt token claim" />
+          </div>
+          <p>
+            Separately from the Bonus Percentage mechanic, staked TXT also qualifies for a share of daily dividends paid from a staking pool.
+            <b>Worth flagging:</b>
+            TrustDice's own site states the staking pool size two different ways in different places — as 50% of Dice game profits in one description and 10% of Dice game profits in another, more detailed section. Similarly, the daily distribution time is given as both 09:00 UTC and 10:00 UTC in different spots. Until you confirm which is current directly on the Stake tab of the TXT page, don't present either figure as the definitive one. What is consistent across both versions: 1% each of EOS, BTC, ETH, and USDT from the pool is distributed daily to TXT holders in proportion to their staked amount, and only staked TXT qualifies.
+          </p>
+          <p>
+            While staked, TXT can't be used to play games, tip other players, or be withdrawn. To access it again, you first click "Unstake," wait
+            <b>72 hours</b>
+            , then perform a separate "Refund" action to return the tokens to your usable balance.
+          </p>
+
+          <h3>Claim Points Eligibility</h3>
+          <p>Only real-money bets placed in JPY, EUR, BTC, ETH, EOS, USDT, USDC, LTC, DOGE, or TRX generate Claim Points. Bets placed with bonus funds or Free Spins don't count. A number of specific games are excluded from the Play-to-Earn promotion entirely (TrustDice names titles like Platinum Lightning Deluxe and Battle for Atlantis as examples), with most non-slot casino and live casino games excluded broadly — slots are the main category that reliably counts.</p>
+
+          <h3>Other Ways to Earn TXT</h3>
+          <ul>
+            <li>Playing Dice, Crash, Casino, Sports, or Esports with eligible real-money bets (the Play-to-Earn/Claim mechanism above)</li>
+            <li>Buying TXT directly on the Uniswap decentralized exchange</li>
+            <li>Claiming it from the Free Crypto Faucet (2 TXT per claim, see the Faucet section above)</li>
+            <li>Reaching higher Loyalty Club levels or completing specific tasks that reward TXT</li>
+          </ul>
+
+          <h2>8. Referral Program</h2>
+          <p>
+            Inviting friends earns you
+            <b>50% commission</b>
+            on every Faucet claim they make — for example, if a referred friend claims 0.5 USDT from the faucet, you receive 0.25 USDT as commission. Your friend's reward isn't reduced by this; the commission is paid to you separately. TrustDice checks for duplicate or fake accounts and won't pay referral commission on those, and reserves the right to change the referral program's terms at any time.
+          </p>
+
+          <h2>Play Responsibly</h2>
+          <p>TrustDice is restricted to players 18 and older, or the legal gambling age in their jurisdiction if higher. Bonus offers carry real terms and wagering requirements, so only deposit what you can afford to lose, and check the specific terms on each bonus before activating it.</p>
+
+          <h2>FAQ</h2>
+
+          <p><b>How much is the TrustDice Welcome Bonus worth?</b></p>
+          <p>Up to 500% total across three deposits (200% / 100% / 200%), each capped at $30,000, plus 100 Free Spins (20/30/50 across the three deposits). A minimum deposit of $10 activates each stage.</p>
+
+          <p><b>Can I get a bonus without depositing?</b></p>
+          <p>Yes. TrustDice offers a No Deposit Bonus in your choice of 19 supported currencies, claimed after verifying your email, plus a recurring Free Crypto Faucet claimable every 6 hours without any deposit.</p>
+
+          <p><b>How does the Loyalty Club work?</b></p>
+          <p>You earn Level Points on every real-money bet (1 point per $1 on Originals/Casino games, 2 points per $1 on Sports), climbing through 35 levels from Shell to Satoshi. Higher levels unlock a one-time Level-Up Bonus, a shorter Faucet claim interval, and progressively unlock Instant, Weekly, and Monthly Rakeback.</p>
+
+          <p><b>At what level do I start earning Rakeback?</b></p>
+          <p>Instant Rakeback unlocks at Level 7 (Crab), Weekly Rakeback at Level 15 (Octopus), and Monthly Rakeback plus a Monthly Bonus at Level 23 (Shark).</p>
+
+          <p><b>What is the TXT token used for?</b></p>
+          <p>TXT is TrustDice's native token, earned through gameplay via a Claim Points system and claimable daily. It can be staked for a share of 50% of Dice game profits, or purchased separately on Uniswap.</p>
+
+          <p><b>How much can I earn through the referral program?</b></p>
+          <p>50% commission on every Faucet claim made by someone you've referred, paid on top of their own reward rather than deducted from it.</p>
+          <div class="play-now">
+            <a href="https://trustdice.win/?ref=u_all4wins" aria-label="Read more about trustdice casino"><button>Play Now</button></a>
+          </div>
         </div>
       </div>
 

@@ -115,94 +115,136 @@
     <!-- End Google Tag Manager (noscript) -->
 
     <!-- navBar -->
+
     <nav class="navBar" id="special-navBar">
+      <!-- Top navigation / mobile logo -->
       <div class="content">
         <ul>
           <li class="box home2">
-            <img id="logo-img" src="/img/All4Wins-new-logo.webp" width="200" height="200" loading="lazy" alt="All4Wins Logo" />
-            <a href="https://www.all4wins.com"><div id="a-links">All4Wins</div></a>
+            <a href="/" aria-label="All4Wins homepage">
+              <img id="logo-img" src="/img/All4Wins-new-logo.webp" width="200" height="200" alt="All4Wins" loading="lazy" />
+              <span id="a-links">All4Wins</span>
+            </a>
           </li>
         </ul>
       </div>
-      <!-- smartphone  Menu Button -->
-      <div class="toggle-button" onclick="toggleNavigation()">
-        <div class="toggle-bar"></div>
-        <div class="toggle-bar"></div>
-        <div class="toggle-bar"></div>
-      </div>
 
-      <!-- Side Menu -->
-      <div id="side-navigation" class="side-navigation">
+      <!-- Mobile menu toggle -->
+      <button class="toggle-button" id="navigation-toggle" type="button" aria-label="Open navigation menu" aria-controls="side-navigation" aria-expanded="false">
+        <span class="toggle-bar"></span>
+        <span class="toggle-bar"></span>
+        <span class="toggle-bar"></span>
+      </button>
+
+      <!-- Side navigation -->
+      <aside id="side-navigation" class="side-navigation" aria-label="Main navigation" aria-hidden="true">
+        <!-- Navigation header -->
         <div class="navigation-header">
-          <img src="/img/All4Wins-new-logo.webp" width="200" height="200" loading="lazy" alt="All4Wins Logo" class="logo-image" />
-          <a href="/"><p>All4Wins</p></a>
-          <span class="close-button" onclick="toggleNavigation()">&times;</span>
+          <a href="/" class="navigation-brand" aria-label="All4Wins homepage">
+            <img src="/img/All4Wins-new-logo.webp" width="200" height="200" alt="All4Wins Logo" class="logo-image" loading="lazy" />
+            <span>All4Wins</span>
+          </a>
+
+          <button class="close-button" id="navigation-close" type="button" aria-label="Close navigation menu">&times;</button>
         </div>
 
-        <div class="navigation-links">
-          <a href="/Casinos/">
-            <div class="nav-link casino-link">
-              <img src="/img/casino-logo.webp" loading="lazy" alt="Casino Icon" class="nav-icon" />
+        <!-- Navigation links -->
+        <nav class="navigation-links" aria-label="Website sections">
+          <!-- Home -->
+          <a href="/" class="nav-link home-link">
+            <span class="nav-link-content">
+              <img src="/img/All4Wins-new-logo.webp" width="30" height="30" alt="" class="nav-icon" loading="lazy" />
+              Home
+            </span>
+          </a>
+
+          <!-- Casinos -->
+          <a href="/Casinos/" class="nav-link casino-link">
+            <span class="nav-link-content">
+              <img src="/img/casino-logo.webp" width="30" height="30" alt="" class="nav-icon" loading="lazy" />
               Casinos
-            </div>
+            </span>
           </a>
 
-          <a href="/Esports/">
-            <div class="nav-link esports-link">
-              <img src="/img/controller-logo.webp" alt="Esports Icon" class="nav-icon" loading="lazy" />
-              ESports
-            </div>
+          <!-- Esports -->
+          <a href="/Esports/" class="nav-link esports-link">
+            <span class="nav-link-content">
+              <img src="/img/controller-logo.webp" width="30" height="30" alt="" class="nav-icon" loading="lazy" />
+              Esports
+            </span>
           </a>
 
-          <a href="/Sports/">
-            <div class="nav-link sports-link">
-              <img src="/img/football-logo.webp" alt="Sports Icon" class="nav-icon" loading="lazy" />
+          <!-- Sports -->
+          <a href="/Sports/" class="nav-link sports-link">
+            <span class="nav-link-content">
+              <img src="/img/football-logo.webp" width="30" height="30" alt="" class="nav-icon" loading="lazy" />
               Sports
-            </div>
+            </span>
           </a>
 
-          <!-- Dropdown Button for Reviews -->
-          <button class="dropdown-toggle reviews-dropdown-toggle" onclick="toggleDropdown('reviews-dropdown-content')">
-            <img src="/img/review-icon.webp" alt="Reviews Icon" class="nav-icon" loading="lazy" />
-            Reviews
-          </button>
-          <div class="dropdown-menu" id="reviews-dropdown-content">
-            <a href="/Reviews-page/Roobet/">Roobet</a>
-            <a href="/Reviews-page/BC.Game/">BC.Game</a>
-            <a href="/Reviews-page/BetFury/">BetFury</a>
-            <a href="/Reviews-page/Vave/">Vave</a>
-            <a href="/Reviews-page/GG.Bet/">GG.Bet</a>
-            <a href="/Reviews-page/CloudBet/">ClowdBet</a>
-            <a href="/Reviews-page/Rabona/">Rabona</a>
-            <a href="/Reviews-page/Wazamba/">Wazamba</a>
-            <a href="/Reviews-page/Shuffle/">Shuffle</a>
-            <a href="/Reviews-page/TrustDice/">TrustDice</a>
+          <!-- Reviews dropdown -->
+          <div class="nav-dropdown">
+            <button class="dropdown-toggle reviews-dropdown-toggle" type="button" aria-expanded="false" aria-controls="reviews-dropdown-content">
+              <span class="nav-link-content">
+                <img src="/img/review-icon.webp" width="30" height="30" alt="" class="nav-icon" loading="lazy" />
+                Reviews
+              </span>
+
+              <span class="dropdown-chevron" aria-hidden="true"></span>
+            </button>
+
+            <div class="dropdown-menu" id="reviews-dropdown-content" hidden>
+              <a href="/Reviews-page/Roobet/">Roobet</a>
+              <a href="/Reviews-page/BetFury/">BetFury</a>
+              <a href="/Reviews-page/Shuffle/">Shuffle</a>
+              <a href="/Reviews-page/Wild.io/">Wild.io</a>
+              <a href="/Reviews-page/BC.Game/">BC.GAME</a>
+              <a href="/Reviews-page/Wazamba/">Wazamba</a>
+              <a href="/Reviews-page/Thunderpick/">Thunderpick</a>
+              <a href="/Reviews-page/GG.Bet/">GG.BET</a>
+              <a href="/Reviews-page/CloudBet/">Cloudbet</a>
+              <a href="/Reviews-page/DuelBits/">Duelbits</a>
+              <a href="/Reviews-page/Vave/">Vave</a>
+              <a href="/Reviews-page/Rabona/">Rabona</a>
+              <a href="/Reviews-page/7Bit-Casino/">7Bit Casino</a>
+              <a href="/Reviews-page/Katsubet/">KatsuBet</a>
+              <a href="/Reviews-page/TrustDice/">TrustDice</a>
+            </div>
           </div>
 
-          <!-- Dropdown Button for Bonus -->
-          <button class="dropdown-toggle bonus-dropdown-toggle" onclick="toggleDropdown('bonus-dropdown-content')">
-            <img src="/img/diamond-logo.webp" alt="Bonus Icon" class="nav-icon" loading="lazy" />
-            Bonus
-          </button>
-          <div class="dropdown-menu" id="bonus-dropdown-content">
-            <a href="/Bonuses/No-Deposit/">No Deposit</a>
-            <a href="/Bonuses/First-Deposit/">First Deposit</a>
-            <a href="/Bonuses/Cashback/">Cashback</a>
-            <a href="/Bonuses/No-Wagering/">No Wagering</a>
+          <!-- Bonus dropdown -->
+          <div class="nav-dropdown">
+            <button class="dropdown-toggle bonus-dropdown-toggle" type="button" aria-expanded="false" aria-controls="bonus-dropdown-content">
+              <span class="nav-link-content">
+                <img src="/img/diamond-logo.webp" width="30" height="30" alt="" class="nav-icon" loading="lazy" />
+                Bonus
+              </span>
+
+              <span class="dropdown-chevron" aria-hidden="true"></span>
+            </button>
+
+            <div class="dropdown-menu" id="bonus-dropdown-content" hidden>
+              <a href="/Bonuses/No-Deposit/">No Deposit</a>
+              <a href="/Bonuses/First-Deposit/">First Deposit</a>
+              <a href="/Bonuses/Cashback/">Cashback</a>
+              <a href="/Bonuses/No-Wagering/">No Wagering</a>
+            </div>
           </div>
 
-          <a href="/News/">
-            <div class="nav-link news-link">
-              <img src="/img/news-logo.webp" alt="News Icon" class="nav-icon" loading="lazy" />
+          <!-- News -->
+          <a href="/News/" class="nav-link news-link">
+            <span class="nav-link-content">
+              <img src="/img/news-logo.webp" width="30" height="30" alt="" class="nav-icon" loading="lazy" />
               News
-            </div>
+            </span>
           </a>
-        </div>
-      </div>
+        </nav>
+      </aside>
 
-      <!-- Overlay -->
-      <div id="navigation-overlay" class="overlay" onclick="toggleNavigation()"></div>
+      <!-- Navigation overlay -->
+      <button id="navigation-overlay" class="overlay" type="button" aria-label="Close navigation menu" tabindex="-1"></button>
     </nav>
+
     <!-- breadcrumbs -->
     <div id="breadcrumbs" class="breadcrumbs">
       <a href="/">Home</a>

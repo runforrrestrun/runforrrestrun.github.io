@@ -19,153 +19,361 @@ const elsBtns = document.querySelectorAll("[data-modal]");
 elsBtns.forEach((el) => el.addEventListener("click", toggleModal));
 
 // smartphone menu
-// Select necessary elements
-const toggleButton = document.querySelector(".toggle-button");
-const sideNavigation = document.querySelector(".side-navigation");
-const overlay = document.querySelector(".overlay");
-const closeButton = document.querySelector(".close-button");
 
-// Track if the side menu is open
-let isSideMenuOpen = false;
+/* =========================================================
+   ALL4WINS NAVIGATION SYSTEM
+   Homepage navigation redesign
+========================================================= */
 
-// Variables to track swipe gestures
-let touchStartX = 0;
-let touchEndX = 0;
+(() => {
+  "use strict";
 
-// Function to open the side navigation
-function openSideNavigation() {
-  sideNavigation.classList.add("open"); // Open the side navigation
-  overlay.classList.add("show"); // Show the overlay
-  toggleButton.style.display = "none"; // Hide the toggle button
-  isSideMenuOpen = true; // Set the flag to true when side menu is open
-}
+  const navigation = document.getElementById("special-navBar");
 
-// Function to close the side navigation
-function closeSideNavigation() {
-  sideNavigation.classList.remove("open"); // Close the side navigation
-  overlay.classList.remove("show"); // Hide the overlay
-  toggleButton.style.display = "block"; // Show the toggle button
-  isSideMenuOpen = false; // Set the flag to false when side menu is closed
-}
+  if (!navigation) return;
 
-// Function to toggle dropdown menus (Review and Bonus)
-function toggleDropdown(dropdownId) {
-  const dropdown = document.getElementById(dropdownId);
-  // Toggle the display of the dropdown
-  if (dropdown.style.display === "block") {
-    dropdown.style.display = "none";
-  } else {
-    dropdown.style.display = "block";
+  const toggleButton = navigation.querySelector("#navigation-toggle");
+  const sideNavigation = navigation.querySelector("#side-navigation");
+  const overlay = navigation.querySelector("#navigation-overlay");
+  const closeButton = navigation.querySelector("#navigation-close");
+
+  if (!toggleButton || !sideNavigation || !overlay || !closeButton) {
+    console.warn("All4Wins navigation: required elements not found.");
+    return;
   }
-}
 
-// Event listener for the toggle button to open the side navigation
-toggleButton.addEventListener("click", openSideNavigation);
+  const desktopQuery = window.matchMedia("(min-width: 1200px)");
 
-// Event listener for the overlay to close the side navigation
-overlay.addEventListener("click", closeSideNavigation);
+  const SWIPE_THRESHOLD = 50;
+  const EDGE_WIDTH = 24;
+  const AXIS_THRESHOLD = 12;
 
-// Event listener for the close button to close the side navigation
-closeButton.addEventListener("click", closeSideNavigation);
+  let isMenuOpen = false;
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchStarted = false;
+  let gestureAxis = null;
+  let gestureTarget = null;
+  let gestureHandled = false;
 
-// Handle swipe gestures for opening
-toggleButton.addEventListener("touchstart", (e) => {
-  touchStartX = e.touches[0].clientX; // Record the starting point of the swipe
-});
+  /* ---------------------------------------------------------
+     DEVICE CHECK
+  --------------------------------------------------------- */
 
-toggleButton.addEventListener("touchend", (e) => {
-  touchEndX = e.changedTouches[0].clientX; // Record the ending point of the swipe
-  handleSwipeGesture(); // Handle the swipe gesture
-});
-
-// Handle swipe gestures for closing
-sideNavigation.addEventListener("touchstart", (e) => {
-  touchStartX = e.touches[0].clientX; // Record the starting point of the swipe
-});
-
-sideNavigation.addEventListener("touchend", (e) => {
-  touchEndX = e.changedTouches[0].clientX; // Record the ending point of the swipe
-  handleSwipeGesture(); // Handle the swipe gesture
-});
-
-overlay.addEventListener("touchstart", (e) => {
-  touchStartX = e.touches[0].clientX; // Record the starting point of the swipe
-});
-
-overlay.addEventListener("touchend", (e) => {
-  touchEndX = e.changedTouches[0].clientX; // Record the ending point of the swipe
-  handleSwipeGesture(); // Handle the swipe gesture
-});
-
-// Function to detect swipe gestures
-function handleSwipeGesture() {
-  const swipeThreshold = 50; // Minimum distance to recognize as a swipe
-  const swipeDistance = touchEndX - touchStartX;
-
-  if (swipeDistance > swipeThreshold && !isSideMenuOpen) {
-    openSideNavigation(); // Open side menu on swipe right
-  } else if (swipeDistance < -swipeThreshold && isSideMenuOpen) {
-    closeSideNavigation(); // Close side menu on swipe left
+  function isDesktop() {
+    return desktopQuery.matches;
   }
-}
 
-// Prevent back and forward navigation from the browser
-window.addEventListener("popstate", function (e) {
-  // Prevent the browser from navigating back or forward
-  history.pushState(null, null, location.href);
-});
+  /* ---------------------------------------------------------
+     OPEN NAVIGATION
+  --------------------------------------------------------- */
 
-// Disable browser swipe back navigation (specifically for iOS)
-document.body.addEventListener("touchstart", function (e) {
-  if (e.touches.length === 1) {
-    touchStartX = e.touches[0].clientX;
+  function openSideNavigation() {
+    if (isDesktop() || isMenuOpen) return;
+
+    isMenuOpen = true;
+
+    sideNavigation.classList.add("open");
+    overlay.classList.add("show");
+    navigation.classList.add("menu-open");
+
+    sideNavigation.setAttribute("aria-hidden", "false");
+    toggleButton.setAttribute("aria-expanded", "true");
+    toggleButton.setAttribute("aria-label", "Close navigation menu");
+
+    document.body.classList.add("nav-menu-open");
   }
-});
 
-document.body.addEventListener("touchmove", function (e) {
-  const swipeDistance = e.touches[0].clientX - touchStartX;
-  // If swiping right, prevent default browser navigation
-  if (swipeDistance > 0) {
-    e.preventDefault(); // Prevent the browser's back action if swiping right
+  /* ---------------------------------------------------------
+     CLOSE NAVIGATION
+  --------------------------------------------------------- */
+
+  function closeSideNavigation(returnFocus = false) {
+    if (isDesktop() || !isMenuOpen) return;
+
+    isMenuOpen = false;
+
+    sideNavigation.classList.remove("open");
+    overlay.classList.remove("show");
+    navigation.classList.remove("menu-open");
+
+    sideNavigation.setAttribute("aria-hidden", "true");
+    toggleButton.setAttribute("aria-expanded", "false");
+    toggleButton.setAttribute("aria-label", "Open navigation menu");
+
+    document.body.classList.remove("nav-menu-open");
+
+    if (returnFocus) {
+      toggleButton.focus();
+    }
   }
-});
 
-console.log("JavaScript is loaded!");
+  /* ---------------------------------------------------------
+     TOGGLE BUTTON
+  --------------------------------------------------------- */
 
-// prevent back forward in browser
+  toggleButton.addEventListener("click", () => {
+    if (isMenuOpen) {
+      closeSideNavigation();
+    } else {
+      openSideNavigation();
+    }
+  });
 
-// Disable browser back and forward actions by preventing default on touchmove
-window.addEventListener(
-  "touchmove",
-  function (e) {
-    // Only prevent horizontal swipe if the movement is primarily horizontal
-    if (e.touches.length === 1) {
-      const touchMoveX = e.touches[0].pageX;
-      const touchMoveY = e.touches[0].pageY;
-      const deltaX = touchMoveX - this.touchStartX;
-      const deltaY = touchMoveY - this.touchStartY;
+  /* ---------------------------------------------------------
+     CLOSE BUTTON AND OVERLAY
+  --------------------------------------------------------- */
 
-      // Allow vertical scrolling (deltaY) but prevent horizontal swipe (deltaX)
-      if (Math.abs(deltaX) > Math.abs(deltaY)) {
-        e.preventDefault(); // Prevent horizontal swipe navigation
+  closeButton.addEventListener("click", () => {
+    closeSideNavigation(true);
+  });
+
+  overlay.addEventListener("click", () => {
+    closeSideNavigation(true);
+  });
+
+  /* ---------------------------------------------------------
+     DROPDOWN MENUS
+     Multiple dropdowns can remain expanded.
+  --------------------------------------------------------- */
+
+  const dropdownButtons = navigation.querySelectorAll(".dropdown-toggle");
+
+  dropdownButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const dropdownId = button.getAttribute("aria-controls");
+      const dropdown = document.getElementById(dropdownId);
+
+      if (!dropdown) return;
+
+      const isExpanded = button.getAttribute("aria-expanded") === "true";
+
+      button.setAttribute("aria-expanded", String(!isExpanded));
+
+      dropdown.hidden = isExpanded;
+    });
+  });
+
+  /* ---------------------------------------------------------
+     ACTIVE PAGE DETECTION
+  --------------------------------------------------------- */
+
+  function normalizePath(path) {
+    let decoded;
+
+    try {
+      decoded = decodeURIComponent(path);
+    } catch (error) {
+      decoded = path;
+    }
+
+    if (decoded === "/") return "/";
+
+    return decoded.replace(/\/+$/, "") + "/";
+  }
+
+  const currentPath = normalizePath(window.location.pathname);
+
+  const navigationLinks = navigation.querySelectorAll(".navigation-links a[href]");
+
+  navigationLinks.forEach((link) => {
+    const linkURL = new URL(link.href, window.location.origin);
+
+    if (linkURL.origin !== window.location.origin) return;
+
+    const linkPath = normalizePath(linkURL.pathname);
+
+    if (linkPath !== currentPath) return;
+
+    link.classList.add("active");
+    link.setAttribute("aria-current", "page");
+
+    const parentDropdown = link.closest(".dropdown-menu");
+
+    if (parentDropdown) {
+      parentDropdown.hidden = false;
+
+      const parentButton = navigation.querySelector(`[aria-controls="${parentDropdown.id}"]`);
+
+      if (parentButton) {
+        parentButton.setAttribute("aria-expanded", "true");
       }
     }
-  },
-  { passive: false }
-);
+  });
 
-// Disable popstate event to prevent browser's back navigation
-window.addEventListener("popstate", function (e) {
-  history.pushState(null, null, location.href); // Keep the current state, prevent back navigation
-});
+  /* ---------------------------------------------------------
+     CLOSE AFTER SELECTING A NAVIGATION LINK
+  --------------------------------------------------------- */
 
-// Track touch start position for swipe detection
-window.addEventListener("touchstart", function (e) {
-  if (e.touches.length === 1) {
-    this.touchStartX = e.touches[0].pageX;
-    this.touchStartY = e.touches[0].pageY;
+  navigationLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      if (!isDesktop()) {
+        closeSideNavigation();
+      }
+    });
+  });
+
+  /* ---------------------------------------------------------
+     ESCAPE KEY
+  --------------------------------------------------------- */
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isMenuOpen) {
+      closeSideNavigation(true);
+    }
+  });
+
+  /* ---------------------------------------------------------
+     SWIPE HANDLING
+     - Swipe right from left screen edge: open menu.
+     - Swipe left inside open menu: close menu.
+     - Vertical scrolling remains available.
+     - News slider keeps its own horizontal gestures.
+  --------------------------------------------------------- */
+
+  function isHorizontalSlider(target) {
+    return target instanceof Element && !!target.closest(".news-slider, [data-horizontal-swipe]");
   }
-});
+
+  function resetGesture() {
+    touchStarted = false;
+    gestureAxis = null;
+    gestureTarget = null;
+    gestureHandled = false;
+  }
+
+  document.addEventListener(
+    "touchstart",
+    (event) => {
+      if (isDesktop() || event.touches.length !== 1) {
+        resetGesture();
+        return;
+      }
+
+      if (isHorizontalSlider(event.target)) {
+        resetGesture();
+        return;
+      }
+
+      const touch = event.touches[0];
+
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+
+      gestureTarget = event.target;
+      touchStarted = true;
+      gestureAxis = null;
+      gestureHandled = false;
+    },
+    { passive: true, capture: true },
+  );
+
+  document.addEventListener(
+    "touchmove",
+    (event) => {
+      if (isDesktop() || !touchStarted || event.touches.length !== 1) {
+        return;
+      }
+
+      if (isHorizontalSlider(gestureTarget)) return;
+
+      const touch = event.touches[0];
+
+      const deltaX = touch.clientX - touchStartX;
+      const deltaY = touch.clientY - touchStartY;
+
+      /* Determine whether the gesture is horizontal or vertical. */
+
+      if (!gestureAxis) {
+        if (Math.abs(deltaX) < AXIS_THRESHOLD && Math.abs(deltaY) < AXIS_THRESHOLD) {
+          return;
+        }
+
+        gestureAxis = Math.abs(deltaX) > Math.abs(deltaY) ? "horizontal" : "vertical";
+      }
+
+      /* Always allow normal vertical scrolling. */
+
+      if (gestureAxis !== "horizontal") return;
+
+      const screenWidth = window.innerWidth;
+
+      const startedAtLeftEdge = touchStartX <= EDGE_WIDTH;
+
+      const startedAtRightEdge = touchStartX >= screenWidth - EDGE_WIDTH;
+
+      const startedInsideDrawer = sideNavigation.contains(gestureTarget);
+
+      /* LEFT EDGE PROTECTION */
+
+      if (startedAtLeftEdge && deltaX > 0) {
+        if (event.cancelable) {
+          event.preventDefault();
+        }
+
+        if (!isMenuOpen && deltaX >= SWIPE_THRESHOLD && !gestureHandled) {
+          gestureHandled = true;
+          openSideNavigation();
+        }
+
+        return;
+      }
+
+      /* RIGHT EDGE PROTECTION */
+
+      if (!isMenuOpen && startedAtRightEdge && deltaX < 0) {
+        if (event.cancelable) {
+          event.preventDefault();
+        }
+
+        return;
+      }
+
+      /* DRAWER CLOSE GESTURE */
+
+      if (isMenuOpen && startedInsideDrawer && deltaX < 0) {
+        if (event.cancelable) {
+          event.preventDefault();
+        }
+
+        if (Math.abs(deltaX) >= SWIPE_THRESHOLD && !gestureHandled) {
+          gestureHandled = true;
+          closeSideNavigation();
+        }
+      }
+    },
+    { passive: false, capture: true },
+  );
+
+  document.addEventListener("touchend", resetGesture, { passive: true, capture: true });
+
+  document.addEventListener("touchcancel", resetGesture, { passive: true, capture: true });
+
+  /* ---------------------------------------------------------
+     RESPONSIVE STATE
+  --------------------------------------------------------- */
+
+  function updateNavigationMode() {
+    isMenuOpen = false;
+
+    sideNavigation.classList.remove("open");
+    overlay.classList.remove("show");
+    navigation.classList.remove("menu-open");
+
+    sideNavigation.setAttribute("aria-hidden", isDesktop() ? "false" : "true");
+    toggleButton.setAttribute("aria-expanded", "false");
+
+    document.body.classList.remove("nav-menu-open");
+  }
+
+  if (desktopQuery.addEventListener) {
+    desktopQuery.addEventListener("change", updateNavigationMode);
+  } else {
+    desktopQuery.addListener(updateNavigationMode);
+  }
+
+  updateNavigationMode();
+})();
 
 // back to the top arrow
 // Event listener to show the scroll-to-top button when scrolling
@@ -173,10 +381,7 @@ window.addEventListener("scroll", function () {
   const scrollButton = document.querySelector(".scroll-to-top");
 
   // Show the button when the page is scrolled down 100px or more
-  if (
-    document.body.scrollTop > 100 ||
-    document.documentElement.scrollTop > 100
-  ) {
+  if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
     scrollButton.classList.add("show");
   } else {
     scrollButton.classList.remove("show");
