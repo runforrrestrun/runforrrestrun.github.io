@@ -130,8 +130,6 @@ function handleTouchEnd() {
 
 startAutoSlide();
 
-// smartphone menu
-
 /* =========================================================
    ALL4WINS NAVIGATION SYSTEM
    Homepage navigation redesign
@@ -157,7 +155,6 @@ startAutoSlide();
   const desktopQuery = window.matchMedia("(min-width: 1200px)");
 
   const SWIPE_THRESHOLD = 50;
-  const EDGE_WIDTH = 24;
   const AXIS_THRESHOLD = 12;
 
   let isMenuOpen = false;
@@ -336,16 +333,19 @@ startAutoSlide();
   });
 
   /* ---------------------------------------------------------
-     SWIPE HANDLING
-     - Swipe right from left screen edge: open menu.
-     - Swipe left inside open menu: close menu.
-     - Vertical scrolling remains available.
-     - News slider keeps its own horizontal gestures.
+     NEWS SLIDER DETECTION
+
+     Sliders retain their own touch handling.
+     Browser navigation protection still applies to them.
   --------------------------------------------------------- */
 
   function isHorizontalSlider(target) {
     return target instanceof Element && !!target.closest(".news-slider, [data-horizontal-swipe]");
   }
+
+  /* ---------------------------------------------------------
+     RESET GESTURE
+  --------------------------------------------------------- */
 
   function resetGesture() {
     touchStarted = false;
@@ -354,15 +354,16 @@ startAutoSlide();
     gestureHandled = false;
   }
 
+  /* ---------------------------------------------------------
+     TOUCH START
+
+     Track all mobile touches, including those on sliders.
+  --------------------------------------------------------- */
+
   document.addEventListener(
     "touchstart",
     (event) => {
       if (isDesktop() || event.touches.length !== 1) {
-        resetGesture();
-        return;
-      }
-
-      if (isHorizontalSlider(event.target)) {
         resetGesture();
         return;
       }
@@ -380,6 +381,22 @@ startAutoSlide();
     { passive: true, capture: true },
   );
 
+  /* ---------------------------------------------------------
+     TOUCH MOVE
+
+     RESTORED ORIGINAL BROWSER PROTECTION:
+
+     - Block horizontal browser back gestures.
+     - Block horizontal browser forward gestures.
+     - Allow vertical scrolling.
+     - Keep news slider event handling independent.
+
+     MENU GESTURES:
+
+     - Swipe right anywhere outside sliders: open menu.
+     - Swipe left inside open drawer: close menu.
+  --------------------------------------------------------- */
+
   document.addEventListener(
     "touchmove",
     (event) => {
@@ -387,14 +404,12 @@ startAutoSlide();
         return;
       }
 
-      if (isHorizontalSlider(gestureTarget)) return;
-
       const touch = event.touches[0];
 
       const deltaX = touch.clientX - touchStartX;
       const deltaY = touch.clientY - touchStartY;
 
-      /* Determine whether the gesture is horizontal or vertical. */
+      /* Determine whether movement is horizontal or vertical. */
 
       if (!gestureAxis) {
         if (Math.abs(deltaX) < AXIS_THRESHOLD && Math.abs(deltaY) < AXIS_THRESHOLD) {
@@ -404,58 +419,57 @@ startAutoSlide();
         gestureAxis = Math.abs(deltaX) > Math.abs(deltaY) ? "horizontal" : "vertical";
       }
 
-      /* Always allow normal vertical scrolling. */
+      /* Preserve normal vertical scrolling. */
 
       if (gestureAxis !== "horizontal") return;
 
-      const screenWidth = window.innerWidth;
+      /*
+         ORIGINAL CODE RESTORED:
 
-      const startedAtLeftEdge = touchStartX <= EDGE_WIDTH;
+         Prevent default browser horizontal navigation
+         in BOTH directions and across the screen.
+      */
 
-      const startedAtRightEdge = touchStartX >= screenWidth - EDGE_WIDTH;
+      if (event.cancelable) {
+        event.preventDefault();
+      }
+
+      /*
+         Do not interfere with custom news slider gestures.
+         The slider still receives the touch event.
+      */
+
+      if (isHorizontalSlider(gestureTarget)) return;
+
+      /* ---------------------------------------------------
+         SWIPE RIGHT: OPEN MENU
+      --------------------------------------------------- */
+
+      if (!isMenuOpen && deltaX >= SWIPE_THRESHOLD && !gestureHandled) {
+        gestureHandled = true;
+        openSideNavigation();
+        return;
+      }
+
+      /* ---------------------------------------------------
+         SWIPE LEFT: CLOSE MENU
+      --------------------------------------------------- */
 
       const startedInsideDrawer = sideNavigation.contains(gestureTarget);
 
-      /* LEFT EDGE PROTECTION */
+      const startedOnOverlay = gestureTarget === overlay;
 
-      if (startedAtLeftEdge && deltaX > 0) {
-        if (event.cancelable) {
-          event.preventDefault();
-        }
-
-        if (!isMenuOpen && deltaX >= SWIPE_THRESHOLD && !gestureHandled) {
-          gestureHandled = true;
-          openSideNavigation();
-        }
-
-        return;
-      }
-
-      /* RIGHT EDGE PROTECTION */
-
-      if (!isMenuOpen && startedAtRightEdge && deltaX < 0) {
-        if (event.cancelable) {
-          event.preventDefault();
-        }
-
-        return;
-      }
-
-      /* DRAWER CLOSE GESTURE */
-
-      if (isMenuOpen && startedInsideDrawer && deltaX < 0) {
-        if (event.cancelable) {
-          event.preventDefault();
-        }
-
-        if (Math.abs(deltaX) >= SWIPE_THRESHOLD && !gestureHandled) {
-          gestureHandled = true;
-          closeSideNavigation();
-        }
+      if (isMenuOpen && (startedInsideDrawer || startedOnOverlay) && deltaX <= -SWIPE_THRESHOLD && !gestureHandled) {
+        gestureHandled = true;
+        closeSideNavigation();
       }
     },
     { passive: false, capture: true },
   );
+
+  /* ---------------------------------------------------------
+     TOUCH END / CANCEL
+  --------------------------------------------------------- */
 
   document.addEventListener("touchend", resetGesture, { passive: true, capture: true });
 
@@ -473,6 +487,7 @@ startAutoSlide();
     navigation.classList.remove("menu-open");
 
     sideNavigation.setAttribute("aria-hidden", isDesktop() ? "false" : "true");
+
     toggleButton.setAttribute("aria-expanded", "false");
 
     document.body.classList.remove("nav-menu-open");
