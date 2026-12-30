@@ -309,16 +309,15 @@
          in both directions, regardless of screen position.
       */
 
+      /* Allow native scrolling inside news sliders. */
+
+      if (isHorizontalSlider(gestureTarget)) return;
+
+      /* Prevent horizontal browser navigation elsewhere. */
+
       if (event.cancelable) {
         event.preventDefault();
       }
-
-      /*
-         Do not interpret slider gestures as menu gestures.
-         The slider's own touchend handler remains responsible.
-      */
-
-      if (isHorizontalSlider(gestureTarget)) return;
 
       const startedInsideDrawer = sideNavigation.contains(gestureTarget);
 
@@ -499,73 +498,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
       }
     });
-
-    /* -----------------------------------------------------
-       MOBILE / TABLET SWIPE SUPPORT
-    ----------------------------------------------------- */
-
-    const isTouchDevice = () => "ontouchstart" in window || navigator.maxTouchPoints > 0;
-
-    if (isTouchDevice()) {
-      let startX = 0;
-      let moved = false;
-
-      slider.addEventListener("touchstart", (e) => {
-        startX = e.touches[0].clientX;
-        moved = false;
-      });
-
-      slider.addEventListener("touchmove", (e) => {
-        const diff = startX - e.touches[0].clientX;
-
-        if (Math.abs(diff) > 30) {
-          moved = true;
-        }
-      });
-
-      slider.addEventListener("touchend", (e) => {
-        if (!moved) return;
-
-        const endX = e.changedTouches[0].clientX;
-        const diff = startX - endX;
-
-        const visibleCards = Math.floor(slider.offsetWidth / boxWidth);
-
-        const scrollDistance = boxWidth * (visibleCards || 1);
-
-        if (diff > 30) {
-          // Swipe left: next.
-
-          if (slider.scrollLeft + slider.offsetWidth >= totalWidth) {
-            slider.scrollTo({
-              left: 0,
-              behavior: "smooth",
-            });
-          } else {
-            slider.scrollBy({
-              left: scrollDistance,
-              behavior: "smooth",
-            });
-          }
-        } else if (diff < -30) {
-          // Swipe right: previous.
-
-          if (slider.scrollLeft <= 0) {
-            slider.scrollTo({
-              left: totalWidth - slider.offsetWidth,
-              behavior: "smooth",
-            });
-          } else {
-            slider.scrollBy({
-              left: -scrollDistance,
-              behavior: "smooth",
-            });
-          }
-        }
-
-        moved = false;
-      });
-    }
 
     /* -----------------------------------------------------
        RANGE INPUT FUNCTIONALITY

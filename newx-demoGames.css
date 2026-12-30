@@ -976,10 +976,15 @@ a {
   }
   /* news slider */
   .slider-wrapper {
-    overflow-x: scroll;
+    overflow-x: auto;
     overflow-y: hidden;
-    scroll-snap-type: x mandatory; /* Ensures smooth snapping to slides */
+
+    scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
+
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+
     margin: 10px 0 0 40px;
   }
   .back-btn,
