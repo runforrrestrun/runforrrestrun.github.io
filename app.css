@@ -2909,7 +2909,8 @@ tbody tr:hover {
     width: 80%;
     margin: 0 auto;
     align-content: center;
-    align-items: center;
+    align-items: flex-start;
+    justify-content: center;
     align-self: center;
   }
   .news-item img {
@@ -3685,7 +3686,7 @@ body.nav-menu-open {
   box-sizing: border-box;
 
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
 
   flex: 0 0 34%;
@@ -3711,7 +3712,7 @@ body.nav-menu-open {
   max-width: 90%;
   max-height: 90%;
 
-  margin: auto;
+  margin: 0 auto;
 
   object-fit: contain;
 
@@ -3958,7 +3959,7 @@ body.nav-menu-open {
     box-sizing: border-box;
 
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
 
     flex: none;
@@ -3985,7 +3986,7 @@ body.nav-menu-open {
     max-width: 90%;
     max-height: 90%;
 
-    margin: auto;
+    margin: 0 auto;
 
     object-fit: contain;
 

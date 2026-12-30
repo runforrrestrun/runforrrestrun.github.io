@@ -2100,8 +2100,8 @@ body.nav-menu-open {
   overflow-x: hidden;
   overflow-y: hidden;
 
-  scroll-behavior: smooth;
-  scroll-snap-type: x mandatory;
+  scroll-behavior: auto;
+  scroll-snap-type: none;
 
   -webkit-overflow-scrolling: touch;
 
@@ -2554,7 +2554,15 @@ body.nav-menu-open {
   border-radius: 10px;
 
   outline: none;
-  cursor: pointer;
+  cursor: grab;
+
+  transition: none;
+  touch-action: none;
+  user-select: none;
+}
+
+.casino-sliders .slider .slider-range:active {
+  cursor: grabbing;
 }
 
 /* Chrome, Edge and Safari - Track */

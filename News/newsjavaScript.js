@@ -503,13 +503,12 @@ document.addEventListener("DOMContentLoaded", function () {
        RANGE INPUT FUNCTIONALITY
        DESKTOP ONLY
     ----------------------------------------------------- */
-
     if (rangeInput && window.innerWidth >= 768) {
       let isDragging = false;
 
       const updateRange = () => {
         if (!isDragging) {
-          const maxScroll = totalWidth - slider.offsetWidth;
+          const maxScroll = Math.max(0, slider.scrollWidth - slider.clientWidth);
 
           rangeInput.value = maxScroll > 0 ? (slider.scrollLeft / maxScroll) * 100 : 0;
         }
@@ -526,9 +525,12 @@ document.addEventListener("DOMContentLoaded", function () {
       document.addEventListener("touchend", () => (isDragging = false));
 
       rangeInput.addEventListener("input", () => {
-        const maxScroll = totalWidth - slider.offsetWidth;
+        const maxScroll = Math.max(0, slider.scrollWidth - slider.clientWidth);
 
-        slider.scrollLeft = (rangeInput.value / 100) * Math.max(0, maxScroll);
+        slider.scrollTo({
+          left: (rangeInput.value / 100) * maxScroll,
+          behavior: "instant",
+        });
       });
     }
   });
