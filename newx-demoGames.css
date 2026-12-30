@@ -1597,7 +1597,10 @@ a {
   transition: background 0.2s ease;
 }
 /* Hide mobile tab when navigation is expanded */
-
+html,
+body {
+  overscroll-behavior-x: none;
+}
 #special-navBar.menu-open .toggle-button {
   opacity: 0;
   visibility: hidden;
