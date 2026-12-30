@@ -340,7 +340,9 @@
          SWIPE LEFT: CLOSE MENU
       --------------------------------------------------- */
 
-      if (isMenuOpen && (startedInsideDrawer || startedOnOverlay) && deltaX <= -SWIPE_THRESHOLD && !gestureHandled) {
+      /* SWIPE LEFT: CLOSE MENU */
+
+      if (isMenuOpen && deltaX <= -SWIPE_THRESHOLD && !gestureHandled) {
         gestureHandled = true;
 
         closeSideNavigation();

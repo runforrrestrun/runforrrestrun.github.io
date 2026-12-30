@@ -209,6 +209,8 @@ function initAll4WinsNavigation() {
   });
 
   /* -------------------------------------------------------
+ 
+/* -------------------------------------------------------
    SWIPE HELPERS
 ------------------------------------------------------- */
 
@@ -225,7 +227,37 @@ function initAll4WinsNavigation() {
 
   /* -------------------------------------------------------
    TOUCH START
-   Track ALL horizontal gestures, including sliders.
+   Record starting coordinates.
+------------------------------------------------------- */
+
+  window.addEventListener(
+    "touchstart",
+    (event) => {
+      if (isDesktop() || event.touches.length !== 1) {
+        resetGesture();
+        return;
+      }
+
+      const touch = event.touches[0];
+
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+
+      gestureTarget = event.target;
+
+      touchStarted = true;
+      gestureAxis = null;
+      gestureHandled = false;
+    },
+    {
+      passive: true,
+      capture: true,
+    },
+  );
+
+  /* -------------------------------------------------------
+   TOUCH MOVE
+   Browser protection + menu swipe gestures.
 ------------------------------------------------------- */
 
   window.addEventListener(
@@ -240,7 +272,7 @@ function initAll4WinsNavigation() {
       const deltaX = touch.clientX - touchStartX;
       const deltaY = touch.clientY - touchStartY;
 
-      /* Determine gesture direction. */
+      /* Detect horizontal or vertical movement. */
 
       if (!gestureAxis) {
         if (Math.abs(deltaX) < AXIS_THRESHOLD && Math.abs(deltaY) < AXIS_THRESHOLD) {
@@ -250,23 +282,17 @@ function initAll4WinsNavigation() {
         gestureAxis = Math.abs(deltaX) > Math.abs(deltaY) ? "horizontal" : "vertical";
       }
 
-      /* Preserve vertical scrolling. */
+      /* Allow normal vertical scrolling. */
 
       if (gestureAxis !== "horizontal") return;
 
-      /*
-       Original browser protection restored.
-       Prevent horizontal Back and Forward gestures.
-    */
+      /* Prevent horizontal browser navigation. */
 
       if (event.cancelable) {
         event.preventDefault();
       }
 
-      /*
-       Sliders retain their own functionality.
-       They cannot trigger navigation menu gestures.
-    */
+      /* Do not use slider gestures for menu navigation. */
 
       if (isHorizontalSlider(gestureTarget)) return;
 
@@ -279,6 +305,7 @@ function initAll4WinsNavigation() {
       if (!isMenuOpen && deltaX >= SWIPE_THRESHOLD && !gestureHandled) {
         gestureHandled = true;
         openSideNavigation();
+
         return;
       }
 
@@ -296,82 +323,18 @@ function initAll4WinsNavigation() {
   );
 
   /* -------------------------------------------------------
-   TOUCH MOVE
-
-   Prevent horizontal browser navigation.
-   Preserve vertical scrolling.
-   Preserve custom slider functionality.
+   TOUCH END / CANCEL
 ------------------------------------------------------- */
 
-  document.addEventListener(
-    "touchmove",
-    (event) => {
-      if (isDesktop() || !touchStarted || event.touches.length !== 1) {
-        return;
-      }
+  window.addEventListener("touchend", resetGesture, {
+    passive: true,
+    capture: true,
+  });
 
-      const touch = event.touches[0];
-
-      const deltaX = touch.clientX - touchStartX;
-      const deltaY = touch.clientY - touchStartY;
-
-      /* Detect movement direction. */
-
-      if (!gestureAxis) {
-        if (Math.abs(deltaX) < AXIS_THRESHOLD && Math.abs(deltaY) < AXIS_THRESHOLD) {
-          return;
-        }
-
-        gestureAxis = Math.abs(deltaX) > Math.abs(deltaY) ? "horizontal" : "vertical";
-      }
-
-      /* Allow normal vertical scrolling. */
-
-      if (gestureAxis !== "horizontal") return;
-
-      /*
-       RESTORED ORIGINAL PROTECTION
-
-       Prevent horizontal browser back/forward gestures
-       regardless of where the swipe starts.
-    */
-
-      if (event.cancelable) {
-        event.preventDefault();
-      }
-
-      /*
-       Sliders retain their own touch handling.
-       Do not interpret their gestures as menu gestures.
-    */
-
-      if (isHorizontalSlider(gestureTarget)) return;
-
-      const startedInsideDrawer = sideNavigation.contains(gestureTarget);
-
-      const startedOnOverlay = gestureTarget === overlay;
-
-      /* SWIPE RIGHT: OPEN MENU */
-
-      if (!isMenuOpen && deltaX >= SWIPE_THRESHOLD && !gestureHandled) {
-        gestureHandled = true;
-        openSideNavigation();
-
-        return;
-      }
-
-      /* SWIPE LEFT: CLOSE MENU */
-
-      if (isMenuOpen && (startedInsideDrawer || startedOnOverlay) && deltaX <= -SWIPE_THRESHOLD && !gestureHandled) {
-        gestureHandled = true;
-        closeSideNavigation();
-      }
-    },
-    {
-      passive: false,
-      capture: true,
-    },
-  );
+  window.addEventListener("touchcancel", resetGesture, {
+    passive: true,
+    capture: true,
+  });
 
   /* -------------------------------------------------------
    TOUCH END / CANCEL
