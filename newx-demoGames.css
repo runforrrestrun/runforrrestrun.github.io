@@ -2003,8 +2003,17 @@ body.nav-menu-open {
    MAIN CASINO SLIDER CONTAINER
 ========================================= */
 
+/* =========================================
+   MODERN CASINO SLIDERS
+   Compatible with existing slider controls
+========================================= */
+
+/* MAIN CONTAINER */
+
 .casino-sliders .slider {
   box-sizing: border-box;
+  position: relative;
+
   width: 92%;
   margin: 50px auto;
   padding: 25px 35px 30px;
@@ -2021,7 +2030,8 @@ body.nav-menu-open {
   overflow: hidden;
 }
 
-/* Casino logo */
+/* CASINO LOGO */
+
 .casino-sliders .slider .slider-logo {
   display: inline-flex;
   vertical-align: middle;
@@ -2042,7 +2052,8 @@ body.nav-menu-open {
   object-fit: contain;
 }
 
-/* Casino heading */
+/* HEADING */
+
 .casino-sliders .slider > h2 {
   display: inline-block;
   vertical-align: middle;
@@ -2054,12 +2065,11 @@ body.nav-menu-open {
   font-size: clamp(22px, 2.2vw, 32px);
   font-weight: 800;
   text-align: left;
-  color: #ffffff;
+  color: #fff;
 
   letter-spacing: 0.3px;
 }
 
-/* Accent underneath heading */
 .casino-sliders .slider > h2::after {
   content: "";
   display: block;
@@ -2078,9 +2088,12 @@ body.nav-menu-open {
 ========================================= */
 
 .casino-sliders .slider .slider-wrapper {
+  box-sizing: border-box;
+
   display: flex;
   gap: 18px;
 
+  width: 100%;
   padding: 15px 5px 20px;
   margin: 10px 0;
 
@@ -2088,6 +2101,17 @@ body.nav-menu-open {
   overflow-y: hidden;
 
   scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+
+  -webkit-overflow-scrolling: touch;
+
+  /* Keep the existing range input as the
+     desktop scrolling control. */
+  scrollbar-width: none;
+}
+
+.casino-sliders .slider .slider-wrapper::-webkit-scrollbar {
+  display: none;
 }
 
 /* =========================================
@@ -2099,8 +2123,9 @@ body.nav-menu-open {
 
   flex: 0 0 300px;
   width: 300px;
-  height: 500px;
+  min-width: 300px;
 
+  height: 500px;
   margin: 5px 0;
 
   overflow: hidden;
@@ -2112,13 +2137,16 @@ body.nav-menu-open {
 
   box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
 
+  scroll-snap-align: start;
+
   transition:
     transform 0.25s ease,
     border-color 0.25s ease,
     box-shadow 0.25s ease;
 }
 
-/* Card hover */
+/* CARD HOVER */
+
 @media (hover: hover) {
   .casino-sliders .slider .news-box:hover {
     transform: translateY(-5px);
@@ -2131,7 +2159,8 @@ body.nav-menu-open {
   }
 }
 
-/* Card link */
+/* CARD LINK */
+
 .casino-sliders .slider .news-box > a {
   display: flex;
   flex-direction: column;
@@ -2139,19 +2168,21 @@ body.nav-menu-open {
   width: 100%;
   height: 100%;
 
-  color: #ffffff;
+  color: #fff;
   text-decoration: none;
 }
 
-/* Image container */
+/* IMAGE */
+
 .casino-sliders .slider .news-banner {
   flex-shrink: 0;
+
   width: 100%;
   height: 185px;
+
   overflow: hidden;
 }
 
-/* Promotional images */
 .casino-sliders .slider .news-banner img {
   display: block;
 
@@ -2190,11 +2221,10 @@ body.nav-menu-open {
   text-align: left;
 }
 
-/* Promotion title */
 .casino-sliders .slider .news-content h2 {
   margin: 0 0 12px;
 
-  color: #ffffff;
+  color: #fff;
 
   font-size: 18px;
   font-weight: 750;
@@ -2203,7 +2233,6 @@ body.nav-menu-open {
   text-align: left;
 }
 
-/* Promotion status */
 .casino-sliders .slider .news-content p {
   margin: 0 0 12px;
 
@@ -2227,13 +2256,13 @@ body.nav-menu-open {
   font-weight: 700;
 }
 
-/* Read More button positioning */
+/* READ MORE BUTTON */
+
 .casino-sliders .slider .news-button {
   margin-top: auto;
   padding-top: 15px;
 }
 
-/* Read More button */
 .casino-sliders .slider .news-button button {
   box-sizing: border-box;
 
@@ -2243,8 +2272,7 @@ body.nav-menu-open {
 
   padding: 0 15px;
 
-  color: #ffffff;
-
+  color: #fff;
   background: linear-gradient(135deg, #7025c7, #9333ea);
 
   border: 1px solid rgba(216, 180, 254, 0.25);
@@ -2294,7 +2322,7 @@ body.nav-menu-open {
 
   padding: 0;
 
-  color: #ffffff;
+  color: #fff;
   background: rgba(35, 25, 48, 0.95);
 
   border: 1px solid rgba(168, 85, 247, 0.55);
@@ -2304,7 +2332,6 @@ body.nav-menu-open {
   font-weight: 700;
 
   cursor: pointer;
-
   z-index: 5;
 
   transition:
@@ -2330,7 +2357,10 @@ body.nav-menu-open {
   transform: translateY(-50%) scale(1.08);
 }
 
-/* Desktop range input */
+/* =========================================
+   EXISTING RANGE CONTROL
+========================================= */
+
 .casino-sliders .slider .slider-range {
   accent-color: #a855f7;
 }
@@ -2340,8 +2370,16 @@ body.nav-menu-open {
 ========================================= */
 
 @media (max-width: 767px) {
-  .casino-sliders .slider {
+  .casino-sliders {
     width: 95%;
+    margin: 50px auto;
+    padding: 20px 0;
+  }
+
+  .casino-sliders .slider {
+    box-sizing: border-box;
+
+    width: 100%;
     padding: 18px 8px 20px;
     margin: 35px auto;
 
@@ -2362,7 +2400,18 @@ body.nav-menu-open {
     margin-bottom: 8px;
   }
 
+  /* MOBILE TRACK */
+
   .casino-sliders .slider .slider-wrapper {
+    display: flex;
+    flex-wrap: nowrap;
+
+    width: 100%;
+    gap: 14px;
+
+    margin: 8px 0 0;
+    padding: 10px 6% 18px;
+
     overflow-x: auto;
     overflow-y: hidden;
 
@@ -2370,12 +2419,6 @@ body.nav-menu-open {
     scroll-behavior: smooth;
 
     -webkit-overflow-scrolling: touch;
-
-    gap: 14px;
-
-    margin: 8px 0 0;
-    padding: 10px 12px 18px;
-
     scrollbar-width: none;
   }
 
@@ -2383,16 +2426,21 @@ body.nav-menu-open {
     display: none;
   }
 
+  /* ONE COMPLETE CARD PER POSITION */
+
   .casino-sliders .slider .news-box {
-    flex: 0 0 84%;
-    width: 84%;
+    box-sizing: border-box;
+
+    flex: 0 0 88%;
+    width: 88%;
+    min-width: 88%;
+    max-width: 88%;
 
     height: 460px;
-
     margin: 0;
 
-    scroll-snap-align: start;
-    scroll-snap-stop: normal;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
   }
 
   .casino-sliders .slider .news-banner {
@@ -2408,14 +2456,56 @@ body.nav-menu-open {
     line-height: 1.4;
   }
 
+  /* KEEP MOBILE ARROWS */
+
   .casino-sliders .slider .back-btn,
   .casino-sliders .slider .forth-btn {
-    display: none;
+    display: flex;
+
+    width: 36px;
+    height: 36px;
+
+    top: 55%;
+
+    font-size: 21px;
+    z-index: 10;
+  }
+
+  .casino-sliders .slider .back-btn {
+    left: 3px;
+  }
+
+  .casino-sliders .slider .forth-btn {
+    right: 3px;
+  }
+
+  .casino-sliders .slider .back-btn:hover,
+  .casino-sliders .slider .forth-btn:hover {
+    transform: none;
+  }
+
+  /* Range control remains hidden on mobile,
+     as in the original CSS. */
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .casino-sliders .slider {
+    width: 92%;
+    padding: 25px 35px 30px;
+  }
+
+  .casino-sliders .slider .news-box {
+    flex: 0 0 300px;
+    min-width: 300px;
   }
 }
 
 /* =========================================
-   REDUCED MOTION ACCESSIBILITY
+   REDUCED MOTION
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -2424,5 +2514,125 @@ body.nav-menu-open {
   .casino-sliders .slider *::after {
     scroll-behavior: auto !important;
     transition: none !important;
+  }
+}
+
+/* =========================================
+   MODERN CASINO SLIDER RANGE
+========================================= */
+
+.casino-sliders .slider .slider-range {
+  display: block;
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 100%;
+  height: 5px;
+
+  margin: 16px auto 5px;
+
+  background: linear-gradient(90deg, #7025c7, #a855f7, #d8b4fe);
+
+  border: none;
+  border-radius: 10px;
+
+  outline: none;
+  cursor: pointer;
+}
+
+/* Chrome, Edge and Safari - Track */
+
+.casino-sliders .slider .slider-range::-webkit-slider-runnable-track {
+  height: 5px;
+  background: rgba(168, 85, 247, 0.2);
+  border-radius: 10px;
+}
+
+/* Chrome, Edge and Safari - Thumb */
+
+.casino-sliders .slider .slider-range::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 17px;
+  height: 17px;
+
+  margin-top: -6px;
+
+  background: #a855f7;
+
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+
+  box-shadow: 0 0 9px rgba(168, 85, 247, 0.65);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.casino-sliders .slider .slider-range::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 13px rgba(168, 85, 247, 0.9);
+}
+
+/* Firefox - Track */
+
+.casino-sliders .slider .slider-range::-moz-range-track {
+  height: 5px;
+  background: rgba(168, 85, 247, 0.2);
+  border-radius: 10px;
+}
+
+/* Firefox - Progress */
+
+.casino-sliders .slider .slider-range::-moz-range-progress {
+  height: 5px;
+  background: linear-gradient(90deg, #7025c7, #a855f7);
+  border-radius: 10px;
+}
+
+/* Firefox - Thumb */
+
+.casino-sliders .slider .slider-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+
+  background: #a855f7;
+
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+
+  box-shadow: 0 0 9px rgba(168, 85, 247, 0.65);
+}
+
+/* Keyboard accessibility */
+
+.casino-sliders .slider .slider-range:focus-visible {
+  outline: 2px solid #d8b4fe;
+  outline-offset: 5px;
+}
+
+/* =========================================
+   MOBILE NAVIGATION ARROWS
+========================================= */
+
+@media (max-width: 767px) {
+  .casino-sliders .slider .back-btn,
+  .casino-sliders .slider .forth-btn {
+    display: none !important;
+  }
+
+  /* Keep the mobile card layout */
+  .casino-sliders .slider .news-box {
+    flex: 0 0 88%;
+    width: 88%;
+    min-width: 88%;
+    max-width: 88%;
+  }
+
+  /* Hide range control on mobile */
+  .casino-sliders .slider .slider-range {
+    display: none;
   }
 }
