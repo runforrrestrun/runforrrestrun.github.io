@@ -101,8 +101,17 @@ document.querySelector(".back-btn").addEventListener("click", () => {
 
 function handleTouchStart(e) {
   if (isTransitioning) return;
-  (stopAutoSlide(), (isDragging = true), (startX = e.type.includes("mouse") ? e.clientX : e.touches[0].clientX));
+
+  stopAutoSlide();
+
+  isDragging = true;
+
+  startX = e.type.includes("mouse") ? e.clientX : e.touches[0].clientX;
+
   previousTranslate = -(currentSlide + 1) * document.querySelector(".news-slider").offsetWidth;
+
+  currentTranslate = previousTranslate;
+
   newsWrapper.style.transition = "none";
 }
 
@@ -115,12 +124,30 @@ function handleTouchMove(e) {
 
 function handleTouchEnd() {
   if (!isDragging) return;
+
   isDragging = false;
-  const sliderWidth = document.querySelector(".news-slider").offsetWidth,
-    movedBy = currentTranslate - previousTranslate;
-  if (movedBy < -sliderWidth / 4) moveToNextSlide();
-  else if (movedBy > sliderWidth / 4) moveToPreviousSlide();
-  else updateSlidePosition();
+
+  const sliderWidth = document.querySelector(".news-slider").offsetWidth;
+  const movedBy = currentTranslate - previousTranslate;
+
+  // Normal tap — do not change slides
+  if (Math.abs(movedBy) < 10) {
+    newsWrapper.style.transform = `translateX(${previousTranslate}px)`;
+    currentTranslate = previousTranslate;
+
+    startAutoSlide();
+    return;
+  }
+
+  // Intentional swipe
+  if (movedBy < -sliderWidth / 4) {
+    moveToNextSlide();
+  } else if (movedBy > sliderWidth / 4) {
+    moveToPreviousSlide();
+  } else {
+    updateSlidePosition();
+  }
+
   pauseAutoSlideDuringInteraction();
 }
 
