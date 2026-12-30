@@ -2166,10 +2166,20 @@ body.nav-menu-open {
   flex-direction: column;
 
   width: 100%;
-  height: 100%;
+  height: auto;
 
   color: #fff;
   text-decoration: none;
+}
+
+.casino-sliders .slider .news-box > a:first-child {
+  flex: 1;
+}
+
+.casino-sliders .slider .news-box > a:not(:first-child) {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  padding: 0 15px 15px;
 }
 
 /* IMAGE */
@@ -2275,8 +2285,18 @@ body.nav-menu-open {
 /* READ MORE BUTTON */
 
 .casino-sliders .slider .news-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
   margin-top: auto;
-  padding-top: 15px;
+  padding-top: 10px;
+}
+
+.casino-sliders .slider .news-box > a:not(:first-child) .news-button {
+  margin-top: 0;
+  padding-top: 0;
 }
 
 .casino-sliders .slider .news-button button {
@@ -2285,7 +2305,6 @@ body.nav-menu-open {
   width: 100%;
   min-width: 0;
   height: 42px;
-
   padding: 0 15px;
 
   color: #fff;
