@@ -87,6 +87,27 @@
        <priority>0.8000</priority>
   </url>
   <url>
+    <loc>https://www.all4wins.com/Payments/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8000</priority>
+</url>
+
+<url>
+    <loc>https://www.all4wins.com/Payments/Crypto/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8000</priority>
+</url>
+
+<url>
+    <loc>https://www.all4wins.com/Payments/Fiat/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8000</priority>
+</url>
+  
+  <url>
        <loc>https://www.all4wins.com/Bonuses/No-Deposit/</loc>
        <lastmod>2024-08-25T00:00:00+00:00</lastmod>
        <changefreq>daily</changefreq>
