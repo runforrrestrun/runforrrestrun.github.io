@@ -20,143 +20,144 @@ const elsBtns = document.querySelectorAll("[data-modal]");
 elsBtns.forEach((el) => el.addEventListener("click", toggleModal));
 
 // news slider
-let currentSlide = 0,
-  isDragging = false,
-  isTransitioning = false,
-  startX = 0,
-  currentTranslate = 0,
-  previousTranslate = 0,
-  autoSlideTimer = null,
-  autoSlideDelay = 7000;
-const slides = document.querySelectorAll(".news-item"),
-  newsWrapper = document.querySelector(".news-wrapper"),
-  firstClone = slides[0].cloneNode(true),
-  lastClone = slides[slides.length - 1].cloneNode(true);
+if (document.querySelector(".news-slider") && document.querySelector(".news-wrapper") && document.querySelectorAll(".news-item").length > 0 && document.querySelector(".forth-btn") && document.querySelector(".back-btn")) {
+  let currentSlide = 0,
+    isDragging = false,
+    isTransitioning = false,
+    startX = 0,
+    currentTranslate = 0,
+    previousTranslate = 0,
+    autoSlideTimer = null,
+    autoSlideDelay = 7000;
+  const slides = document.querySelectorAll(".news-item"),
+    newsWrapper = document.querySelector(".news-wrapper"),
+    firstClone = slides[0].cloneNode(true),
+    lastClone = slides[slides.length - 1].cloneNode(true);
 
-newsWrapper.append(firstClone);
-newsWrapper.prepend(lastClone);
-const allSlides = document.querySelectorAll(".news-item"),
-  totalSlides = allSlides.length;
+  newsWrapper.append(firstClone);
+  newsWrapper.prepend(lastClone);
+  const allSlides = document.querySelectorAll(".news-item"),
+    totalSlides = allSlides.length;
 
-function setSlideWidth() {
-  const sliderWidth = document.querySelector(".news-slider").offsetWidth;
-  allSlides.forEach((slide) => (slide.style.width = `${sliderWidth}px`));
-  newsWrapper.style.width = `${totalSlides * sliderWidth}px`;
-  newsWrapper.style.transform = `translateX(-${(currentSlide + 1) * document.querySelector(".news-slider").offsetWidth}px)`;
-}
+  function setSlideWidth() {
+    const sliderWidth = document.querySelector(".news-slider").offsetWidth;
+    allSlides.forEach((slide) => (slide.style.width = `${sliderWidth}px`));
+    newsWrapper.style.width = `${totalSlides * sliderWidth}px`;
+    newsWrapper.style.transform = `translateX(-${(currentSlide + 1) * document.querySelector(".news-slider").offsetWidth}px)`;
+  }
 
-setSlideWidth();
-window.addEventListener("resize", setSlideWidth);
+  setSlideWidth();
+  window.addEventListener("resize", setSlideWidth);
 
-function updateSlidePosition() {
-  newsWrapper.style.transition = "transform 0.5s ease";
-  newsWrapper.style.transform = `translateX(-${(currentSlide + 1) * document.querySelector(".news-slider").offsetWidth}px)`;
-}
+  function updateSlidePosition() {
+    newsWrapper.style.transition = "transform 0.5s ease";
+    newsWrapper.style.transform = `translateX(-${(currentSlide + 1) * document.querySelector(".news-slider").offsetWidth}px)`;
+  }
 
-function moveToNextSlide() {
-  if (isTransitioning) return;
-  ((isTransitioning = true), currentSlide++, updateSlidePosition(), newsWrapper.addEventListener("transitionend", handleTransitionEnd));
-}
+  function moveToNextSlide() {
+    if (isTransitioning) return;
+    ((isTransitioning = true), currentSlide++, updateSlidePosition(), newsWrapper.addEventListener("transitionend", handleTransitionEnd));
+  }
 
-function moveToPreviousSlide() {
-  if (isTransitioning) return;
-  ((isTransitioning = true), currentSlide--, updateSlidePosition(), newsWrapper.addEventListener("transitionend", handleTransitionEnd));
-}
+  function moveToPreviousSlide() {
+    if (isTransitioning) return;
+    ((isTransitioning = true), currentSlide--, updateSlidePosition(), newsWrapper.addEventListener("transitionend", handleTransitionEnd));
+  }
 
-function handleTransitionEnd() {
-  const sliderWidth = document.querySelector(".news-slider").offsetWidth;
-  ((isTransitioning = false), (newsWrapper.style.transition = "none"));
-  if (currentSlide === totalSlides - 2) currentSlide = 0;
-  else if (currentSlide === -1) currentSlide = totalSlides - 3;
-  newsWrapper.style.transform = `translateX(-${(currentSlide + 1) * sliderWidth}px)`;
-  newsWrapper.removeEventListener("transitionend", handleTransitionEnd);
-}
+  function handleTransitionEnd() {
+    const sliderWidth = document.querySelector(".news-slider").offsetWidth;
+    ((isTransitioning = false), (newsWrapper.style.transition = "none"));
+    if (currentSlide === totalSlides - 2) currentSlide = 0;
+    else if (currentSlide === -1) currentSlide = totalSlides - 3;
+    newsWrapper.style.transform = `translateX(-${(currentSlide + 1) * sliderWidth}px)`;
+    newsWrapper.removeEventListener("transitionend", handleTransitionEnd);
+  }
 
-function startAutoSlide() {
-  stopAutoSlide(); // Clear any previous timers to avoid multiple intervals
-  autoSlideTimer = setInterval(() => {
-    if (!isDragging && !isTransitioning) moveToNextSlide();
-  }, autoSlideDelay);
-}
+  function startAutoSlide() {
+    stopAutoSlide(); // Clear any previous timers to avoid multiple intervals
+    autoSlideTimer = setInterval(() => {
+      if (!isDragging && !isTransitioning) moveToNextSlide();
+    }, autoSlideDelay);
+  }
 
-function stopAutoSlide() {
-  clearInterval(autoSlideTimer);
-  autoSlideTimer = null;
-}
+  function stopAutoSlide() {
+    clearInterval(autoSlideTimer);
+    autoSlideTimer = null;
+  }
 
-function pauseAutoSlideDuringInteraction() {
-  stopAutoSlide();
-  setTimeout(startAutoSlide, autoSlideDelay); // Restart auto-slide after interaction
-}
+  function pauseAutoSlideDuringInteraction() {
+    stopAutoSlide();
+    setTimeout(startAutoSlide, autoSlideDelay); // Restart auto-slide after interaction
+  }
 
-document.querySelector(".forth-btn").addEventListener("click", () => {
-  pauseAutoSlideDuringInteraction();
-  moveToNextSlide();
-});
+  document.querySelector(".forth-btn").addEventListener("click", () => {
+    pauseAutoSlideDuringInteraction();
+    moveToNextSlide();
+  });
 
-document.querySelector(".back-btn").addEventListener("click", () => {
-  pauseAutoSlideDuringInteraction();
-  moveToPreviousSlide();
-});
+  document.querySelector(".back-btn").addEventListener("click", () => {
+    pauseAutoSlideDuringInteraction();
+    moveToPreviousSlide();
+  });
 
-function handleTouchStart(e) {
-  if (isTransitioning) return;
+  function handleTouchStart(e) {
+    if (isTransitioning) return;
 
-  stopAutoSlide();
+    stopAutoSlide();
 
-  isDragging = true;
+    isDragging = true;
 
-  startX = e.type.includes("mouse") ? e.clientX : e.touches[0].clientX;
+    startX = e.type.includes("mouse") ? e.clientX : e.touches[0].clientX;
 
-  previousTranslate = -(currentSlide + 1) * document.querySelector(".news-slider").offsetWidth;
+    previousTranslate = -(currentSlide + 1) * document.querySelector(".news-slider").offsetWidth;
 
-  currentTranslate = previousTranslate;
-
-  newsWrapper.style.transition = "none";
-}
-
-function handleTouchMove(e) {
-  if (!isDragging) return;
-  const currentX = e.type.includes("mouse") ? e.clientX : e.touches[0].clientX;
-  currentTranslate = previousTranslate + (currentX - startX);
-  newsWrapper.style.transform = `translateX(${currentTranslate}px)`;
-}
-
-function handleTouchEnd() {
-  if (!isDragging) return;
-
-  isDragging = false;
-
-  const sliderWidth = document.querySelector(".news-slider").offsetWidth;
-  const movedBy = currentTranslate - previousTranslate;
-
-  // Normal tap — do not change slides
-  if (Math.abs(movedBy) < 10) {
-    newsWrapper.style.transform = `translateX(${previousTranslate}px)`;
     currentTranslate = previousTranslate;
 
-    startAutoSlide();
-    return;
+    newsWrapper.style.transition = "none";
   }
 
-  // Intentional swipe
-  if (movedBy < -sliderWidth / 4) {
-    moveToNextSlide();
-  } else if (movedBy > sliderWidth / 4) {
-    moveToPreviousSlide();
-  } else {
-    updateSlidePosition();
+  function handleTouchMove(e) {
+    if (!isDragging) return;
+    const currentX = e.type.includes("mouse") ? e.clientX : e.touches[0].clientX;
+    currentTranslate = previousTranslate + (currentX - startX);
+    newsWrapper.style.transform = `translateX(${currentTranslate}px)`;
   }
 
-  pauseAutoSlideDuringInteraction();
+  function handleTouchEnd() {
+    if (!isDragging) return;
+
+    isDragging = false;
+
+    const sliderWidth = document.querySelector(".news-slider").offsetWidth;
+    const movedBy = currentTranslate - previousTranslate;
+
+    // Normal tap — do not change slides
+    if (Math.abs(movedBy) < 10) {
+      newsWrapper.style.transform = `translateX(${previousTranslate}px)`;
+      currentTranslate = previousTranslate;
+
+      startAutoSlide();
+      return;
+    }
+
+    // Intentional swipe
+    if (movedBy < -sliderWidth / 4) {
+      moveToNextSlide();
+    } else if (movedBy > sliderWidth / 4) {
+      moveToPreviousSlide();
+    } else {
+      updateSlidePosition();
+    }
+
+    pauseAutoSlideDuringInteraction();
+  }
+
+  ["touchstart", "mousedown"].forEach((evt) => newsWrapper.addEventListener(evt, handleTouchStart));
+  ["touchmove", "mousemove"].forEach((evt) => newsWrapper.addEventListener(evt, handleTouchMove));
+  ["touchend", "mouseup", "mouseleave"].forEach((evt) => newsWrapper.addEventListener(evt, handleTouchEnd));
+
+  startAutoSlide();
 }
-
-["touchstart", "mousedown"].forEach((evt) => newsWrapper.addEventListener(evt, handleTouchStart));
-["touchmove", "mousemove"].forEach((evt) => newsWrapper.addEventListener(evt, handleTouchMove));
-["touchend", "mouseup", "mouseleave"].forEach((evt) => newsWrapper.addEventListener(evt, handleTouchEnd));
-
-startAutoSlide();
-
 /* =========================================================
    ALL4WINS NAVIGATION SYSTEM
    Homepage navigation redesign
